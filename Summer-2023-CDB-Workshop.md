@@ -23,7 +23,7 @@ https://github.com/sofwerx/cdb2-eng-report/blob/master/11-tiling-coverages.adoc#
 
 -- mostly following storing approach below, except using Mapbox Vector Tiles instead of WKB Collection; and using JSON metadata for describing tile grouping instead of a "master" GeoPackage.
 
-The key questions are not yet ideally addressed:
+These key questions are not yet ideally addressed:
 - Where to store vector attributes when vector tiles for some features are stored in multiple geopackages?
 - In which GeoPackages to store shared textures / models when used in multiple GeoPackages?
 
