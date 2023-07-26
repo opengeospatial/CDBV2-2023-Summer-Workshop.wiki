@@ -12,7 +12,7 @@ By **August 31, 2023**: 2+ participating organizations have successful Technolog
 
 ## Data Sources
 
-_**(direct link to latest San Diego CDB dataset to be added)**_
+[Sample San Diego CDB test data provided by CAE](https://data.ogc.org/cdb-v2-workshop/)
 
 From ISG Year 2 Sprint: https://docs.ogc.org/per/21-058.html#_datasets
 
