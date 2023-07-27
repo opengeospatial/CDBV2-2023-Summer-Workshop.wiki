@@ -32,7 +32,7 @@ NOTE: `[ogc-geodataclass:cdb-elevation]` is a safe-CURIE abbreviation of http://
 | ---                       | ---                | ---       | ---       |
 | [ogc-geodataclass:cdb-elevation] | 001 | 001 |   |
 | [ogc-geodataclass:cdb-imagery] | 004 |001 | |
-| [ogc-geodataclass:cdb-ManMade_3DModels] | 100 | | |
+| [ogc-geodataclass:cdb-ManMade_3DModels] | 100 | 001 | |
 | [ogc-geodataclass:cdb-ManMade_Instanced3DModels] | 101 | 001 | |
 | [ogc-geodataclass:cdb-Trees_Instanced3DModels] | 101 |  003 | |
 | [ogc-geodataclass:cdb-Airport_Lights] | 101 | 004 | 001 |
