@@ -7,7 +7,7 @@
 ## Definitions
 
 - A _*level*_ corresponds to a 2DTMS Tile Matrix
-- A _*package*_ represents a single GeoPackage that may contain a single or multiple data layer, for all zoom levels or for a particular grouping of zoom levels, or untiled vector data (in Features table).
+- A _*package*_ represents a single GeoPackage that may contain a single or multiple data layers, for all zoom levels or for a particular grouping of zoom levels, or untiled vector data (in Features table).
 - A _*GeoDataClass*_ is a URI which has an associated schema (consisting of specific data layers, each with a schema defining specific fields and associated semantics); can be any type of geospatial data (coverage, vector features, 3D models...)
 
 ## Fields
