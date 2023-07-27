@@ -47,9 +47,9 @@ The medium resolution imagery layer from previous sprint CDB export: https://dat
 
 The cdb.json from previous sprint for the above: https://portal.ogc.org/files/?artifact_id=95345
 
-## MasterGeoPackage
+## Master GeoPackage (index)
 
-A new `SanDiego.gpkg` master dataset for those GeoPackages that replaces the above _cdb.json_ should therefore contain a `gpkgext_hierarchical_gpkg_index` table that looks like this:
+A new `SanDiego.gpkg` master GeoPackage for those GeoPackages that replaces the above _cdb.json_ should therefore contain a `gpkgext_hierarchical_gpkg_index` table that looks like this:
 
 | content_table               | package_name| package_groupLevels | package_maxLevel | tileMatrixSet | geoDataClassURI   |layer_maxLevel  |
 | ---                         | ---         | ---                 | ---              | ---           | ---               | ---            |
