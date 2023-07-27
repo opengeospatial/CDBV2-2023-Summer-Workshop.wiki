@@ -56,15 +56,10 @@ A new `SanDiego.gpkg` master dataset for those GeoPackages that replaces the abo
 | tiles_Elevation             | Elevation            | 6                   | 16               | 1 (GGG)       | [ogc-geodataclass:cdb-elevation] | 16 |
 | tiles_Imagery               | Imagery              | 7                   | 18               | 1 (GGG)       | [ogc-geodataclass:cdb-imagery]   | 18 |
 | tiles_ManMade_3DModels      | Buildings            | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-ManMade_3DModels]   | 13 |
-
 | tiles_ManMade_Instanced3DModels      | CoronadoBridge            | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-ManMade_Instanced3DModels]   | 12 |
-
 | tiles_Trees_Instanced3DModels      | Trees       | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-Trees_Instanced3DModels]   | 12 |
-
 | tiles_Airport_Lights      | AirportLights       | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-AirportLights]   | 8 |
-
 | tiles_RoadNetwork_Lines      | Roads       | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-
 RoadNetwork_Lines]   | 16|
-
 | tiles_Hydrography_Polygons      | Hydrography       | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-
 Hydrography_Polygons]   | 16|
