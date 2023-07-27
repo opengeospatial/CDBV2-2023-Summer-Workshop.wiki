@@ -30,7 +30,7 @@ NOTE: For vector tiles, the content table could contain multiple related data la
 
 NOTE: `[ogc-geodataclass:cdb-elevation]` is a safe-CURIE abbreviation of http://opengis.net/def/geodataclass/OGC/0/cdb-elevation .
 
-| GeoDataClass (safe CURIE) | CDB 1 Dataset Code | CDB 1 CS1 | CDB1 CS2  |
+| GeoDataClass (safe CURIE) | CDB 1 Dataset Code | CDB 1 CS1 | CDB 1 CS2  |
 | ---                       | ---                | ---       | ---       |
 | [ogc-geodataclass:cdb-elevation] | 001 | 001 |   |
 | [ogc-geodataclass:cdb-imagery] | 004 |001 | |
