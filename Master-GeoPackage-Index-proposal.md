@@ -28,14 +28,18 @@ NOTE: For vector tiles, the content table could contain multiple related data la
 
 NOTE: `[ogc-geodataclass:cdb-elevation]` is a safe-CURIE abbreviation of http://opengis.net/def/geodataclass/OGC/0/cdb-elevation .
 
-- [ogc-geodataclass:cdb-elevation] (CDB1 Dataset Code: 001, CS1: 001)
-- [ogc-geodataclass:cdb-imagery] (CDB1 Dataset Code: 004, CS1: 001)
-- [ogc-geodataclass:cdb-ManMade_3DModels] (CDB1 Dataset Code: 100, _GSFeature_, "non-instanced" 3D models)
-- [ogc-geodataclass:cdb-ManMade_Instanced3DModels] (CDB1 Dataset Code: 101, CS1: 001 _GTFeature_, "instanced" 3D models, CS1: 1) -- the Corona Bridge was in here in San Diego Dataset, but should probably go into ManMade_3DModels? (there's only one)
-- [ogc-geodataclass:cdb-Trees_Instanced3DModels] (CDB1 Dataset Code: 101, CS1: 003, _GTFeature_, "instanced" 3D models)
-- [ogc-geodataclass:cdb-Airport_Lights] (CDB1 Dataset Code: 101, CS1: 004, CS2: 001)
-- [ogc-geodataclass:cdb-RoadNetwork_Lines] (CDB1 Dataset Code: 201, CS1: 002, CS2: 003)
-- [ogc-geodataclass:cdb-Hydrography_Polygons] (CDB1 Dataset Code: 204, CS1: 002, CS2: 005)
+| GeoDataClass (safe CURIE) | CDB 1 Dataset Code | CDB 1 CS1 | CDB1 CS2  |
+| ---                       | ---                | ---       | ---       |
+| [ogc-geodataclass:cdb-elevation] | 001 | 001 |   |
+| [ogc-geodataclass:cdb-imagery] | 004 |001 | |
+| [ogc-geodataclass:cdb-ManMade_3DModels] | 100 | | |
+| [ogc-geodataclass:cdb-ManMade_Instanced3DModels] | 101 | 001 | |
+| [ogc-geodataclass:cdb-Trees_Instanced3DModels] | 101 |  003 | |
+| [ogc-geodataclass:cdb-Airport_Lights] | 101 | 004 | 001 |
+| [ogc-geodataclass:cdb-RoadNetwork_Lines] | 201| 002| 003 | |
+| [ogc-geodataclass:cdb-Hydrography_Polygons] | 204| 002| 005 |
+
+NOTE: The Corona Bridge was in _ManMade_Instanced3DModels_ in the last version of the San Diego dataset, but should probably go into _ManMade_3DModels_? (there's only one)
 
 ## Data
 
@@ -47,22 +51,21 @@ The cdb.json from previous sprint for the above: https://portal.ogc.org/files/?a
 
 A new `SanDiego.gpkg` master dataset for those GeoPackages that replaces the above _cdb.json_ should therefore contain a `gpkgext_hierarchical_gpkg_index` table that looks like this:
 
-| content_table               | package_name| package_groupLevels | package_maxLevel | tileMatrixSet | geoDataClassURI   |layer_maxLevel 
-| ---                         | ---         | ---                 | ---              | ---           | ---               | ---
-| tiles_Elevation             | Elevation            | 6                   | 16               | 1 (GGG)       | [ogc-geodataclass:cdb-elevation] | 16
-| tiles_Imagery               | Imagery              | 7                   | 18               | 1 (GGG)       | [ogc-geodataclass:cdb-imagery]   | 18
+| content_table               | package_name| package_groupLevels | package_maxLevel | tileMatrixSet | geoDataClassURI   |layer_maxLevel  |
+| ---                         | ---         | ---                 | ---              | ---           | ---               | ---            |
+| tiles_Elevation             | Elevation            | 6                   | 16               | 1 (GGG)       | [ogc-geodataclass:cdb-elevation] | 16 |
+| tiles_Imagery               | Imagery              | 7                   | 18               | 1 (GGG)       | [ogc-geodataclass:cdb-imagery]   | 18 |
 | tiles_ManMade_3DModels      | Buildings            | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-
-ManMade_3DModels]   | 13
+ManMade_3DModels]   | 13 |
 
-| tiles_ManMade_Instanced3DModels      | CoronadoBridge            | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-ManMade_Instanced3DModels]   | 12
+| tiles_ManMade_Instanced3DModels      | CoronadoBridge            | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-ManMade_Instanced3DModels]   | 12 |
 
-| tiles_Trees_Instanced3DModels      | Trees       | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-Trees_Instanced3DModels]   | 12
+| tiles_Trees_Instanced3DModels      | Trees       | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-Trees_Instanced3DModels]   | 12 |
 
-| tiles_Airport_Lights      | AirportLights       | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-AirportLights]   | 8
+| tiles_Airport_Lights      | AirportLights       | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-AirportLights]   | 8 |
 
 | tiles_RoadNetwork_Lines      | Roads       | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-
-RoadNetwork_Lines]   | 16
+RoadNetwork_Lines]   | 16|
 
 | tiles_Hydrography_Polygons      | Hydrography       | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-
-Hydrography_Polygons]   | 16
-
+Hydrography_Polygons]   | 16|
