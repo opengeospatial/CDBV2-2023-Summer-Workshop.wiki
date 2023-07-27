@@ -61,5 +61,4 @@ A new `SanDiego.gpkg` master dataset for those GeoPackages that replaces the abo
 | tiles_Airport_Lights      | AirportLights       | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-AirportLights]   | 8 |
 | tiles_RoadNetwork_Lines      | Roads       | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-
 RoadNetwork_Lines]   | 16|
-| tiles_Hydrography_Polygons      | Hydrography       | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-
-Hydrography_Polygons]   | 16|
+| tiles_Hydrography_Polygons      | Hydrography       | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-Hydrography_Polygons]   | 16|
