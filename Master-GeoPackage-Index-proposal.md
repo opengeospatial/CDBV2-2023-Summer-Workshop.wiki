@@ -65,4 +65,4 @@ A new `SanDiego.gpkg` master GeoPackage for those GeoPackages that replaces the 
 This should correctly index the data above and the other layers in https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95320 (_SeparateLayers configuration_), following the same GeoPackage file naming conventions detailed in 
 https://github.com/sofwerx/cdb2-eng-report/blob/master/11-tiling-coverages.adoc#proposed-levels-of-detail-grouping .
 
-It should also be possible to use the above approach to configure the [One Package approach](https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95365), or the [everything in a single GeoPackage](https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95367) approach as well.
+It should also be possible to use the above approach to configure the [One Package](https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95365) approach (all of the different datasets in the same GeoPackages), or the [everything in a single GeoPackage](https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95367) (no tiles grouping for anything) approach as well.
