@@ -47,8 +47,8 @@ The cdb.json from previous sprint for the above: https://portal.ogc.org/files/?a
 
 A new `SanDiego.gpkg` master dataset for those GeoPackages that replaces the above _cdb.json_ should therefore contain a `gpkgext_hierarchical_gpkg_index` table that looks like this:
 
-|---
-| content_table               | package_name| package_groupLevels | package_maxLevel | tileMatrixSet | geoDataClassURI                  | layer_maxLevel 
+| content_table               | package_name| package_groupLevels | package_maxLevel | tileMatrixSet | geoDataClassURI   |layer_maxLevel 
+| ---                         | ---         | ---                 | ---              | ---           | ---               | ---
 | tiles_Elevation             | Elevation            | 6                   | 16               | 1 (GGG)       | [ogc-geodataclass:cdb-elevation] | 16
 | tiles_Imagery               | Imagery              | 7                   | 18               | 1 (GGG)       | [ogc-geodataclass:cdb-imagery]   | 18
 | tiles_ManMade_3DModels      | Buildings            | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-
@@ -65,4 +65,4 @@ RoadNetwork_Lines]   | 16
 
 | tiles_Hydrography_Polygons      | Hydrography       | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-
 Hydrography_Polygons]   | 16
-|---
+
