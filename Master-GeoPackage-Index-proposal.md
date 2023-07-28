@@ -67,7 +67,7 @@ NOTE: The Corona Bridge was in _ManMade_Instanced3DModels_ in the last version o
 
 The medium resolution imagery layer from previous sprint CDB export: https://data.ogc.org/2020/11/ImageryMedium.7z
 
-The cdb.json from previous sprint for the above: https://portal.ogc.org/files/?artifact_id=95345
+The _cdb.json_ from previous sprint for the above: https://portal.ogc.org/files/?artifact_id=95345
 
 ## Master GeoPackage (index)
 
