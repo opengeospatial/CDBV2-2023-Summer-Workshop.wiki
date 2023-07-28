@@ -185,7 +185,7 @@ This indexing mechanism allows to describe multiple configurations:
 - Choosing whether each GeoDataClass is in its own package, or together with data for other GeoDataClasses
 - Choosing whether a particular package is organized by level groups or as a single GeoPackage
 
-This supports the [One Package](https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95365) approach (all of the different datasets in the same GeoPackages, but using tile LOD groupings), or the [everything in a single GeoPackage](https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95367) (no tiles grouping for anything) approach as well.
+This supports the [One Package](https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95365) approach (all of the different datasets in the same GeoPackages, but using tile LOD groupings), or the [everything in a single GeoPackage](https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95367) approach (no tiles grouping for anything) as well.
 
 These options allows to define profiles that can balance the simplicity of working with a single container vs. the impracticality of dealing with huge files, and to adapt this to a particular dataset and usage, while a client implementing this extension will able to generically support all profiled configurations.
 
