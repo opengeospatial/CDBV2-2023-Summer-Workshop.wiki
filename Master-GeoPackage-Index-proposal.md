@@ -123,9 +123,6 @@ To facilitate extraction from a large such dataset such as a global high-resolut
 Full directory listing example, based a _GNOSIS Global Grid_ `tileMatrixSet`, an _Imagery_ `package_name`, and a `package_maxLevel` of 18:
 
 ```
-Imagery/
-Imagery/L0_R0_C0
-Imagery/L0_R0_C0/L5_R20_C22
 Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2605_C2855_L18.gpkg
 Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2605_C2856_L18.gpkg
 Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2605_C2857_L18.gpkg
@@ -156,9 +153,20 @@ Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2609_C2857_L18.gpkg
 Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2609_C2858_L18.gpkg
 Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2609_C2859_L18.gpkg
 Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2609_C2860_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22
 Imagery/L0_R0_C0/Imagery_L5_R20_C22_L11.gpkg
+Imagery/L0_R0_C0
 Imagery/Imagery_L0_R0_C0_L4.gpkg
+Imagery/
+SanDiego.gpkg
 ```
+
+In the above example:
+- the _Imagery_ packaged is stored within an `Imagery` directory at the same level as the master GeoPackage (`SanDiego.gpkg`),
+- a single GeoPackage (`Imagery_L0_R0_C0_L4`) containing levels 0-4 is found directly within that directory,
+- a single GeoPackage (`Imagery_L5_R20_C22_L11.gpkg`) containing levels 5-11 is found within the `Imagery/L0_R0_C0/` for the area fully contained within the single parent level 4 tile of that GeoPackage above (`Imagery_L0_R0_C0_L4.gpkg`),
+- 30 GeoPackages containing levels 12-18 are found within the `Imagery/L0_R0_C0/L5_R20_C22/` for the area fully contained within the single parent level 4 tile of that GeoPackage above (`Imagery_L5_R20_C22_L11.gpkg`).
+
 ## Profiling this extension
 
 This extension addresses the use cases of splitting large datasets into multiple geopackages for efficient access using deterministic naming which extend beyond CDB. Some example datasets where this would be convenient:
