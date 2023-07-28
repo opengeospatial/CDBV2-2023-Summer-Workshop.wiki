@@ -167,7 +167,7 @@ This extension addresses the use cases of splitting large datasets into multiple
 - OpenStreetMap Planet OSM,
 - ESA sentinel-2
 
-This indexing mehchanisms allow to describe multiple configurations:
+This indexing mechanism allows to describe multiple configurations:
 
 - Choosing whether each GeoDataClass is in its own package, or together with data for other GeoDataClasses
 - Choosing whether a particular package is organized by level groups or as a single GeoPackage
