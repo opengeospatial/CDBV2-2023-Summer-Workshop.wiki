@@ -7,7 +7,15 @@
 ## SQL Create
 
 ```SQL
-CREATE TABLE gpkgext_hierarchical_gpkg_index(content_table REFERENCES gpkgext_contents(table_name), package_name STRING, package_groupLevels INTEGER, package_maxLevel INTEGER, tileMatrixSet INTEGER REFERENCES gpkgext_tile_matrix_set(id), geoDataClassURI STRING, layer_maxLevel INTEGER)
+CREATE TABLE gpkgext_hierarchical_gpkg_index(
+   content_table REFERENCES gpkgext_contents(table_name),
+   package_name STRING,
+   package_groupLevels INTEGER,
+   package_maxLevel INTEGER,
+   tileMatrixSet INTEGER REFERENCES gpkgext_tile_matrix_set(id),
+   geoDataClassURI STRING,
+   layer_maxLevel INTEGER
+)
 ```
 
 ## Definitions
