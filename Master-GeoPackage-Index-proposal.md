@@ -99,7 +99,7 @@ where:
 - `{gpkgTileCol}` refers to the column of that lowest level tile (based on the TileMatrixSet for that package, from left/West to right/East), and
 - `{gpkgMaxLevel}` refers to the maximum level tile normally included within the grouping inside this GeoPackage (excluding insets). For the deepest sub-directory, this will be the same value as the `package_maxLevel` specified in the index.
 
-For example:  **Imagery_L4_R16_C12_L6.gpkg**
+An example based on the GNOSIS Global Grid: **Imagery_L12_R2607_C2858_L18.gpkg**
 
 The directory organization follows the template:
 
@@ -111,7 +111,7 @@ where:
 - `{parentTileRow}` refers to the row of the parent tile that contains all of content within this directory and its sub-directories, and
 - `{parentTileCol}` refers to the column of the parent tile that contains all of content within this directory and its sub-directories.
 
-For example, the file **Imagery_L4_R16_C12_L6.gpkg** would exist in the directory named **Imagery\L0_R1_C0\L1_R2_C1**.
+For example, based on the GNOSIS Global Grid, the file **Imagery_L12_R2607_C2858_L18.gpkg** would exist in the directory named **Imagery/L0_R0_C0/L5_R20_C22/**.
 
 The file and directory naming are simple to compute algorithmically, without having to lookup any index to discover arbitrarily named files.
 
