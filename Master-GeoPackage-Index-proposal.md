@@ -101,7 +101,7 @@ where:
 
 An example based on the GNOSIS Global Grid: **Imagery_L12_R2607_C2858_L18.gpkg**
 
-The directory organization follows the template:
+The directory organization, which limits the number of GeoPackage files and sub-directories that could exist within a single directory based on a particular level grouping count, follows the template:
 
 ```
 {package_name}/
