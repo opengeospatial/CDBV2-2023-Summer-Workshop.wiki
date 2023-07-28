@@ -103,7 +103,12 @@ An example based on the GNOSIS Global Grid: **Imagery_L12_R2607_C2858_L18.gpkg**
 
 The directory organization follows the template:
 
-`{package_name}/L{parentMinLevel}_R{parentTileRow}_C{parentTileCol}/L{parentMinLevel}_R{parentTileRow}_C{parentTileCol}/...`
+```
+{package_name}/
+   L{parentMinLevel}_R{parentTileRow}_C{parentTileCol}/
+      L{parentMinLevel}_R{parentTileRow}_C{parentTileCol}/
+         ...
+```
 
 where:
 - `{package_name}` refers to the package name as specified in the index,
