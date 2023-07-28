@@ -17,7 +17,7 @@
 | `content_table` | entry in the `gpkgext_contents` table of the data layers of each; The `gpkgext_contents` will exist in the master GeoPackage, but the individual tiles table will be dummy tables with no actual entry if the data is stored externally in the geopackages grouping tiles |
 | `package_name`| name of the package in which this data layer is stored, NULL if things are stored in this master GeoPackage file (only valid is `package_groupLevels` is 0) |
 | `package_groupLevels`| number of levels to group together, starting from `package_maxLevel` down towards 0; 0 means the package is stored in a single GeoPackage file|
-| `package_maxLevel`| maximum level to used for building tile pyamids (and thus GeoPackage filenames)|
+| `package_maxLevel`| maximum level used for building tile pyramids (and thus GeoPackage filenames)|
 | `tileMatrixSet`| The TileMatrixSet entry from [2DTMS GeoPackage extension](https://gitlab.com/imagemattersllc/ogc-vtp2/-/blob/master/extensions/14-tile-matrix-set.adoc)|
 | `geoDataClassURI`| The [GeoDataClass](https://github.com/opengeospatial/styles-and-symbology/issues/12) identifying the data layer (see table to define below)|
 | `layer_maxLevel`| the maximum level for this data layer; this may be greater than the `package_groupLevels` to allow for insets, in which case the insets will be stored in the package of the most detailed zoom level|
