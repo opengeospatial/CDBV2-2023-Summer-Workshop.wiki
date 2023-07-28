@@ -120,11 +120,6 @@ For example, based on the GNOSIS Global Grid, the file **Imagery_L12_R2607_C2858
 
 The file and directory naming are simple to compute algorithmically, without having to lookup any index to discover arbitrarily named files.
 
-To facilitate extraction from a large such dataset such as a global high-resolution dataset and easily merge these extracted sub-datasets as well as the ability to augment these base datasets with additional more detailed insets, without repackaging the entire dataset, the following solutions are proposed:
-
-* The publisher of a large repository of data could define a profile pre-establishing the fixed package name and maximum package level for a specific GeoDataClass.
-* When inset data is added to a dataset, these could go beyond the regular maximum level specified for the package (`package_maxLevel`). As such these inset tiles are always grouped together with the tiles of the regular maximum level.
-
 Full directory listing example, based a _GNOSIS Global Grid_ `tileMatrixSet`, an _Imagery_ `package_name`, and a `package_maxLevel` of 18:
 
 ```
@@ -171,6 +166,11 @@ In the above example:
 - a single GeoPackage (`Imagery_L0_R0_C0_L4.gpkg`, less than 1 mb in this example) containing levels 0-4 is found directly within that directory,
 - a single GeoPackage (`Imagery_L5_R20_C22_L11.gpkg`, less than 1 mb in this example) containing levels 5-11 is found within the `Imagery/L0_R0_C0/` for the area fully contained within the single parent level 4 tile of that GeoPackage above (`Imagery_L0_R0_C0_L4.gpkg`),
 - 30 GeoPackages (each between 86 and 232 mb in this example) containing levels 12-18 are found within the `Imagery/L0_R0_C0/L5_R20_C22/` for the area fully contained within the single parent level 11 tile of that GeoPackage above (`Imagery_L5_R20_C22_L11.gpkg`).
+
+To facilitate extraction from a large such dataset such as a global high-resolution dataset and easily merge these extracted sub-datasets as well as the ability to augment these base datasets with additional more detailed insets, without repackaging the entire dataset, the following solutions are proposed:
+
+* The publisher of a large repository of data could define a profile pre-establishing the fixed package name and maximum package level for a specific GeoDataClass.
+* When inset data is added to a dataset, these could go beyond the regular maximum level specified for the package (`package_maxLevel`). As such these inset tiles are always grouped together with the tiles of the regular maximum level.
 
 ## Profiling this extension
 
