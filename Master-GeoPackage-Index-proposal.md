@@ -12,7 +12,7 @@ This extension defines the ability to optionally split data layers stored in Geo
 
 ```SQL
 CREATE TABLE gpkgext_hierarchical_gpkg_index(
-   content_table REFERENCES gpkgext_contents(table_name),
+   contentTable REFERENCES gpkgext_contents(table_name),
    package REFERENCES gpkgext_hierarchical_gpkg_packages(id) NOT NULL,
    geoDataClassURI TEXT,
    maxLevel INTEGER
@@ -39,7 +39,7 @@ CREATE TABLE gpkgext_hierarchical_gpkg_packages(
 
 | Name | Description |
 | ---  | ---         |
-| `content_table` | entry in the `gpkgext_contents` table of the data layers of each; The `gpkgext_contents` will exist in the master GeoPackage, but the individual tiles table will be dummy tables with no actual entry if the data is stored externally in the geopackages grouping tiles |
+| `contentTable` | entry in the `gpkgext_contents` table of the data layers of each; The `gpkgext_contents` will exist in the master GeoPackage, but the individual tiles table will be dummy tables with no actual entry if the data is stored externally in the geopackages grouping tiles |
 | `package`| reference to the package entry in the `gpkgext_hierarchical_gpkg_packages` table in which this data layer is stored |
 | `geoDataClassURI`| The [GeoDataClass](https://github.com/opengeospatial/styles-and-symbology/issues/12) identifying the data layer (see table to define below)|
 | `maxLevel`| the maximum level for this data layer across all sub-packages; this may be greater than the associated package `maxLevel` to allow for insets, in which case the insets will be stored in the package of the most detailed zoom level|
@@ -87,7 +87,7 @@ The _cdb.json_ from previous sprint for the above: https://portal.ogc.org/files/
 
 A new `SanDiego.gpkg` master GeoPackage for those GeoPackages that replaces the above _cdb.json_ should therefore contain a `gpkgext_hierarchical_gpkg_index` table that looks like this:
 
-| content_table                   | package | geoDataClassURI                                  | maxLevel  |
+| contentTable                    | package | geoDataClassURI                                  | maxLevel  |
 | ---                             | ---     | ---                                              | ---       |
 | tiles_Elevation                 | 1       | [ogc-geodataclass:cdb-elevation]                 | 16        |
 | tiles_Imagery                   | 2       | [ogc-geodataclass:cdb-imagery]                   | 18        |
