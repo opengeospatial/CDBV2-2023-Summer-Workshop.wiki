@@ -86,7 +86,7 @@ A new `SanDiego.gpkg` master GeoPackage for those GeoPackages that replaces the 
 
 This should correctly index the data above and the other layers in https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95320 (_SeparateLayers configuration_), following the same [GeoPackage file naming conventions from the CDB X Techsprint](https://github.com/sofwerx/cdb2-eng-report/blob/master/11-tiling-coverages.adoc#proposed-levels-of-detail-grouping) summarized below.
 
-## Reference GeoPackages naming and content
+## Referenced GeoPackages naming and content
 
 The GeoPackage filenames follow the following template based on the package name, the coarsest tile in that package forming the basis of the partial tile pyramid for that GeoPackage, along with the level of the finest level tile that would normally be placed into this GeoPackage (excluding insets):
 
