@@ -25,7 +25,7 @@ CREATE TABLE gpkgext_hierarchical_gpkg_index(
 ## Definitions
 
 - A _*level*_ corresponds to a 2DTMS Tile Matrix
-- A _*package*_ represents one or more data layers packaged together, either as a single GeoPackage, or in multiple GeoPackages grouping a tile pyramid of zoom levels (from a minimum to a maximum level), or of untiled vector data (in Features tables).
+- A _*package*_ represents one or more data layers packaged together, either as a single GeoPackage, or in multiple GeoPackages grouping a partial tile pyramid of zoom levels (from a minimum to a maximum level), or of untiled vector data (in Features tables).
 - A _*GeoDataClass*_ (previously called a _Stylable Layer Set_) is a URI which has an associated schema (consisting of specific data layers, each with a schema defining specific fields and associated semantics); can be any type of geospatial data (coverage, vector features, 3D models...)
 
 ## Fields
