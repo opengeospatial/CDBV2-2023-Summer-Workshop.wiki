@@ -1,5 +1,9 @@
 # GeoPackage deterministic hierarchical tiles grouping & indexing extension
 
+## Dependencies
+
+[2DTMS Extension](https://gitlab.com/imagemattersllc/ogc-vtp2/-/blob/master/extensions/14-tile-matrix-set.adoc)
+
 ## SQL Create
 
 `CREATE TABLE gpkgext_hierarchical_gpkg_index(content_table REFERENCES gpkgext_contents table_name, package_name STRING, package_groupLevels INTEGER, package_maxLevel INTEGER, tileMatrixSet INTEGER REFERENCES gpkgext_tile_matrix_set, geoDataClassURI STRING, layer_maxLevel INTEGER)`
