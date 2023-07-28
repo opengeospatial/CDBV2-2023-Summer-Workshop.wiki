@@ -32,14 +32,14 @@ These key questions are not yet ideally addressed:
 - Elevation: [Tiled Gridded Coverage extension](https://docs.ogc.org/is/17-066r2/17-066r2.html) (GeoTIFF)
 - Imagery: JPEG (experiment with [JPEG XL](https://jpeg.org/jpegxl/) as well? -- better compression ratio/fewer visual artifacts/lossless possibility, transparency for partial tiles)
 - Vector: [WKB "Collection"](https://gitlab.ogc.org/ogc/CDBV2-2023-Summer-Workshop/-/wikis/Summer-2023-CDB-Workshop#wkb-collection) + [GPKG VT Extension](https://gitlab.com/imagemattersllc/ogc-vtp2/-/blob/master/extensions/1-vte.adoc)
-   - Using [attribute table extensions](https://gitlab.com/imagemattersllc/ogc-vtp2/-/blob/master/extensions/4-vtae.adoc) -- Where do attributes go?
+   - Using [attribute table extensions](https://gitlab.com/imagemattersllc/ogc-vtp2/-/blob/master/extensions/4-vtae.adoc) -- Where do attributes go? -- Preliminary answer: In the feature table of every GeoPackage where a vector tile references the table.
 - 3D Models ( https://github.com/ecere/geopackage/tree/master/spec/3d-models )
    - (instanced) Vector point tiles referencing shared glTF 3D models
    - (non-instanced) Vector point tiles referencing 3D models ***and/or*** glTF payload for whole tile directly in GeoPackage tiles table (multiple models can still be separate glTF nodes)
-   - Where do shared glTF models go? Ideally in a GeoPackage "models table" 
-   - Where do shared textures go? (ideally in some GeoPackage Textures table). Reference shared textures by URIs inside glTF
+   - Where do shared glTF models go? -- Preliminary answer: In a models table of every GeoPackage that has tiles referencing them, assuming that the lower resolution GeoPackage would get a less detailed LOD and not cause major overhead.
+   - Where do shared textures go? Preliminary answer: In a textures table (if shared) or inside the model (if not share) of every GeoPackage that uses the model, assuming that a less detailed version of the texture would be used at the higher up LOD grouping GeoPackages. Reference shared textures by URIs inside glTF.
 - GeoPackage [indexing extension](https://github.com/sofwerx/cdb2-eng-report/blob/master/11-tiling-coverages.adoc#proposed-levels-of-detail-grouping) supporting "all in same GeoPackage" or "n-LOD grouping" per GeoPackage to cover from mobile/at-the-edge case (small local dataset) to world-wide petabyte repositories, with determinism to easily know exactly the GeoPackage where a particular tile is stored
-   - Describe this grouping / layers in a "master" GeoPackage?
+   - See [descrpiption of "master" GeoPackage](https://github.com/opengeospatial/CDBV2-2023-Summer-Workshop/wiki/Master-GeoPackage-Index-proposal)
 
 ## Documents
 
