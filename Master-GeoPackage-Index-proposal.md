@@ -90,20 +90,20 @@ A new `SanDiego.gpkg` master GeoPackage for those GeoPackages that replaces the 
 | contentTable                    | package | geoDataClassURI                                  | maxLevel  |
 | ---                             | ---     | ---                                              | ---       |
 | tiles_Elevation                 | 1       | [ogc-geodataclass:cdb-elevation]                 | 16        |
-| tiles_Imagery                   | 2       | [ogc-geodataclass:cdb-imagery]                   | 18        |
-| tiles_ManMade_3DModels          | 3       | [ogc-geodataclass:cdb-ManMade_3DModels]          | 13        |
-| tiles_ManMade_Instanced3DModels | 4       | [ogc-geodataclass:cdb-ManMade_Instanced3DModels] | 12        |
-| tiles_Trees_Instanced3DModels   | 5       | [ogc-geodataclass:cdb-Trees_Instanced3DModels]   | 12        |
-| tiles_Airport_Lights            | 6       | [ogc-geodataclass:cdb-AirportLights]             | 8         |
-| tiles_RoadNetwork_Lines         | 7       | [ogc-geodataclass:cdb-RoadNetwork_Lines]         | 16        |
-| tiles_Hydrography_Polygons      | 8       | [ogc-geodataclass:cdb-Hydrography_Polygons]      | 16        |
+| tiles_ImageryHigh               | 2       | [ogc-geodataclass:cdb-imagery]                   | 18        |
+| tiles_Buildings                 | 3       | [ogc-geodataclass:cdb-ManMade_3DModels]          | 13        |
+| tiles_CoronadoBridge            | 4       | [ogc-geodataclass:cdb-ManMade_Instanced3DModels] | 12        |
+| tiles_Trees                     | 5       | [ogc-geodataclass:cdb-Trees_Instanced3DModels]   | 12        |
+| tiles_AirportLights             | 6       | [ogc-geodataclass:cdb-AirportLights]             | 8         |
+| tiles_Roads                     | 7       | [ogc-geodataclass:cdb-RoadNetwork_Lines]         | 16        |
+| tiles_Hydrography               | 8       | [ogc-geodataclass:cdb-Hydrography_Polygons]      | 16        |
 
 and a `gpkgext_hierarchical_gpkg_packages` table that looks like this:
 
 | id  | name           | levelGroupingCount | maxLevel | tileMatrixSet |
 | --- | ---            | ---                | ---      | ---           |
 |   1 | Elevation      | 6                  | 16       | 1 (GGG)       |
-|   2 | Imagery        | 7                  | 18       | 1 (GGG)       |
+|   2 | ImageryHigh    | 7                  | 18       | 1 (GGG)       |
 |   3 | Buildings      | 0                  | NULL     | 1 (GGG)       |
 |   4 | CoronadoBridge | 0                  | NULL     | 1 (GGG)       |
 |   5 | Trees          | 0                  | NULL     | 1 (GGG)       |
