@@ -46,7 +46,7 @@ NOTE: For vector tiles, the content table could contain multiple related data la
 
 ## CDB 2.x GeoDataClasses
 
-(This should cover all datasets to be inherited from https://docs.ogc.org/is/15-113r6/15-113r6.html)
+This section will be moved to the _CDB 2 GeoPackage Data Store_ document and should cover all datasets to be inherited from CDB 1.x (https://docs.ogc.org/is/15-113r6/15-113r6.html).
 
 NOTE: `[ogc-geodataclass:cdb-elevation]` is a safe-CURIE abbreviation of http://opengis.net/def/geodataclass/OGC/0/cdb-elevation .
 
