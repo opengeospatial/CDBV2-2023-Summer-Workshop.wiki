@@ -31,7 +31,7 @@ These key questions are not yet ideally addressed:
 - Tiling everything using [GNOSIS Global Grid 2D Tile Matrix Set](https://docs.ogc.org/is/17-083r4/17-083r4.html#toc58) ([GeoPackage 2DTMS Extension](https://gitlab.com/imagemattersllc/ogc-vtp2/-/blob/master/extensions/14-tile-matrix-set.adoc)) -- NOTE: GGG specifies 256x256 tileMatrix Width/Height
 - Elevation: [Tiled Gridded Coverage extension](https://docs.ogc.org/is/17-066r2/17-066r2.html) (GeoTIFF)
 - Imagery: JPEG (experiment with [JPEG XL](https://jpeg.org/jpegxl/) as well? -- better compression ratio/fewer visual artifacts/lossless possibility, transparency for partial tiles)
-- Vector: [WKB "Collection"](https://gitlab.ogc.org/ogc/CDBV2-2023-Summer-Workshop/-/wikis/Summer-2023-CDB-Workshop#wkb-collection) + [GPKG VT Extension](https://gitlab.com/imagemattersllc/ogc-vtp2/-/blob/master/extensions/1-vte.adoc)
+- Vector: [WKB "Collection"](https://github.com/opengeospatial/CDBV2-2023-Summer-Workshop/wiki/WKB-Collection) + [GPKG VT Extension](https://gitlab.com/imagemattersllc/ogc-vtp2/-/blob/master/extensions/1-vte.adoc)
    - Using [attribute table extensions](https://gitlab.com/imagemattersllc/ogc-vtp2/-/blob/master/extensions/4-vtae.adoc) -- Where do attributes go? -- Preliminary answer: In the feature table of every GeoPackage where a vector tile references the table.
 - 3D Models ( https://github.com/ecere/geopackage/tree/master/spec/3d-models )
    - (instanced) Vector point tiles referencing shared glTF 3D models
