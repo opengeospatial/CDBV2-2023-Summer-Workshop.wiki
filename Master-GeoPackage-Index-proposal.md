@@ -165,7 +165,7 @@ In the above example:
 - the _Imagery_ package is stored within an `Imagery` directory at the same level as the master GeoPackage (`SanDiego.gpkg`),
 - a single GeoPackage (`Imagery_L0_R0_C0_L4.gpkg`, less than 1 mb in this example) containing levels 0-4 is found directly within that directory,
 - a single GeoPackage (`Imagery_L5_R20_C22_L11.gpkg`, less than 1 mb in this example) containing levels 5-11 is found within the `Imagery/L0_R0_C0/` for the area fully contained within the single parent level 4 tile of that GeoPackage above (`Imagery_L0_R0_C0_L4.gpkg`),
-- 30 GeoPackages (each between 86 and 232 mb in this example) containing levels 12-18 are found within the `Imagery/L0_R0_C0/L5_R20_C22/` for the area fully contained within the single parent level 4 tile of that GeoPackage above (`Imagery_L5_R20_C22_L11.gpkg`).
+- 30 GeoPackages (each between 86 and 232 mb in this example) containing levels 12-18 are found within the `Imagery/L0_R0_C0/L5_R20_C22/` for the area fully contained within the single parent level 11 tile of that GeoPackage above (`Imagery_L5_R20_C22_L11.gpkg`).
 
 ## Profiling this extension
 
