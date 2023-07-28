@@ -174,7 +174,7 @@ This indexing mechanism allows to describe multiple configurations:
 
 This supports the [One Package](https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95365) approach (all of the different datasets in the same GeoPackages, but using tile LOD groupings), or the [everything in a single GeoPackage](https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95367) (no tiles grouping for anything) approach as well.
 
-These options allows to define profiles that can balance the simplicity of working with a single container vs. the impracticality of dealing with huge files, and to adapt this to a particular dataset and usage.
+These options allows to define profiles that can balance the simplicity of working with a single container vs. the impracticality of dealing with huge files, and to adapt this to a particular dataset and usage, while a client implementing this extension will able to generically support all profiled configurations.
 
 A particular profile could prescribe a particular grouping number for each GeoDataClass to be stored.
 Initial experiments used a grouping of 7 for imagery stored as JPEG and a grouping of 6 for elevation stored as GeoTIFF.
