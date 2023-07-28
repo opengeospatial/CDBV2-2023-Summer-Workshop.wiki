@@ -15,7 +15,7 @@ CREATE TABLE gpkgext_hierarchical_gpkg_index(
    content_table REFERENCES gpkgext_contents(table_name),
    package REFERENCES gpkgext_hierarchical_gpkg_packages(id) NOT NULL,
    geoDataClassURI TEXT,
-   layer_maxLevel INTEGER
+   maxLevel INTEGER
 )
 
 CREATE TABLE gpkgext_hierarchical_gpkg_packages(
