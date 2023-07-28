@@ -1,5 +1,9 @@
 # GeoPackage deterministic hierarchical tiles grouping & indexing extension
 
+## Description
+
+This extension defines the ability to optionally split data layers stored in GeoPackages based on organizing data layers into _packages_, and by specifying configurable grouping values described in a master GeoPackage that specifies how many zoom levels should be grouped in single GeoPackage. This extension still allows to store everything in a single GeoPackage by using a NULL package and a 0 level grouping count. This configurability allows to best balance tradeoffs between the number of GeoPackages created and the file and table sizes within each GeoPackage for a particular dataset or use case. Regardless of the configuration option used, a client can easily find a particular data layer, without the need to look up an index for a particular area. Furthermore, it describes how clients can find a particular class of data in the GeoPackage contents by associating each data layer with a _GeoDataClass_ URI.
+
 ## Dependencies
 
 [2DTMS Extension](https://gitlab.com/imagemattersllc/ogc-vtp2/-/blob/master/extensions/14-tile-matrix-set.adoc)
@@ -21,7 +25,7 @@ CREATE TABLE gpkgext_hierarchical_gpkg_index(
 ## Definitions
 
 - A _*level*_ corresponds to a 2DTMS Tile Matrix
-- A _*package*_ represents a single GeoPackage that may contain a single or multiple data layers, for all zoom levels or for a particular grouping of zoom levels, or untiled vector data (in Features table).
+- A _*package*_ represents one or more data layers packaged together, either as a single GeoPackage, or in multiple GeoPackages grouping a tile pyramid of zoom levels (from a minimum to a maximum level), or of untiled vector data (in Features tables).
 - A _*GeoDataClass*_ (previously called a _Stylable Layer Set_) is a URI which has an associated schema (consisting of specific data layers, each with a schema defining specific fields and associated semantics); can be any type of geospatial data (coverage, vector features, 3D models...)
 
 ## Fields
@@ -35,6 +39,8 @@ CREATE TABLE gpkgext_hierarchical_gpkg_index(
 | `tileMatrixSet`| The TileMatrixSet entry from [2DTMS GeoPackage extension](https://gitlab.com/imagemattersllc/ogc-vtp2/-/blob/master/extensions/14-tile-matrix-set.adoc)|
 | `geoDataClassURI`| The [GeoDataClass](https://github.com/opengeospatial/styles-and-symbology/issues/12) identifying the data layer (see table to define below)|
 | `layer_maxLevel`| the maximum level for this data layer; this may be greater than the `package_groupLevels` to allow for insets, in which case the insets will be stored in the package of the most detailed zoom level|
+
+NOTE: We should probably use a constraint that all rows with the same `package_name` share the same `package_groupLevels` and `package_maxLevel`, or introduce a separate `gpkgext_hierarchical_gpkg_packages` table and reference it from a `package` field.
 
 NOTE: For vector tiles, the content table could contain multiple related data layers which together have a single GeoDataClass and are stored together in MVT or WKBC blobs supporting multiple collections, or it may be individual data layers -- we would need to decide whether CDB Vector GeoDataClasses should be individual and/or multi-layer. When not using tiles, each entry needs its own table, so this would require individual GeoDataClasses per vector layer. Loading multiple vector layers that will be shown together (like OSM data layer) can perform better, so we need to consider this.
 
@@ -78,7 +84,103 @@ A new `SanDiego.gpkg` master GeoPackage for those GeoPackages that replaces the 
 | tiles_RoadNetwork_Lines      | Roads       | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-RoadNetwork_Lines]   | 16|
 | tiles_Hydrography_Polygons      | Hydrography       | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-Hydrography_Polygons]   | 16|
 
-This should correctly index the data above and the other layers in https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95320 (_SeparateLayers configuration_), following the same GeoPackage file naming conventions detailed in 
-https://github.com/sofwerx/cdb2-eng-report/blob/master/11-tiling-coverages.adoc#proposed-levels-of-detail-grouping .
+This should correctly index the data above and the other layers in https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95320 (_SeparateLayers configuration_), following the same [GeoPackage file naming conventions from the CDB X Techsprint](https://github.com/sofwerx/cdb2-eng-report/blob/master/11-tiling-coverages.adoc#proposed-levels-of-detail-grouping) summarized below.
 
-It should also be possible to use the above approach to configure the [One Package](https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95365) approach (all of the different datasets in the same GeoPackages, but using tile LOD groupings), or the [everything in a single GeoPackage](https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95367) (no tiles grouping for anything) approach as well.
+## Reference GeoPackages naming and content
+
+The GeoPackage filenames follow the following template based on the package name, the coarsest tile in that package forming the basis of the partial tile pyramid for that GeoPackage, along with the level of the finest level tile that would normally be placed into this GeoPackage (excluding insets):
+
+`{package_name}_L{gpkgMinLevel}_R{gpkgTileRow}_C{gpkgTileCol}_L{gpkgMaxLevel}.gpkg`
+
+where:
+- `{package_name}` refers to the package name as specified in the index,
+- `{gpkgMinLevel}` refers to the lowest level tile included within the grouping inside the GeoPackage,
+- `{gpkgTileRow}` refers to the row of that lowest level tile (based on the TileMatrixSet for that package, for both CDB 1 and GNOSIS Global Grids they are counted from top/North to bottom/South),
+- `{gpkgTileCol}` refers to the column of that lowest level tile (based on the TileMatrixSet for that package, from left/West to right/East), and
+- `{gpkgMaxLevel}` refers to the maximum level tile normally included within the grouping inside this GeoPackage (excluding insets). For the deepest sub-directory, this will be the same value as the `package_maxLevel` specified in the index.
+
+For example:  **Imagery_L4_R16_C12_L6.gpkg**
+
+The directory organization follows the template:
+
+`{package_name}/L{parentMinLevel}_R{parentTileRow}_C{parentTileCol}/L{parentMinLevel}_R{parentTileRow}_C{parentTileCol}/...`
+
+where:
+- `{package_name}` refers to the package name as specified in the index,
+- `{parentMinLevel}` refers to the level (tile matrix) of the parent tile that contains all of content within this directory and its sub-directories,
+- `{parentTileRow}` rrefers to the row of the parent tile that contains all of content within this directory and its sub-directories, and
+- `{parentTileCol}` rrefers to the column of the parent tile that contains all of content within this directory and its sub-directories.
+
+For example, the file **Imagery_L4_R16_C12_L6.gpkg** would exist in the directory named **Imagery\L0_R1_C0\L1_R2_C1**.
+
+The file and directory naming are simple to compute algorithmically, without having to lookup any index to discover arbitrarily named files.
+
+To facilitate extraction from a large such dataset such as a global high-resolution dataset and easily merge these extracted sub-datasets as well as the ability to augment these base datasets with additional more detailed insets, without repackaging the entire dataset, the following solutions are proposed:
+
+* The publisher of a large repository of data could define a profile pre-establishing the fixed package name and maximum package level for a specific GeoDataClass.
+* When inset data is added to a dataset, these could go beyond the regular maximum level specified for the package (`package_maxLevel`). As such these inset tiles are always grouped together with the tiles of the regular maximum level.
+
+Full directory listing example, based a _GNOSIS Global Grid_ `tileMatrixSet`, an _Imagery_ `package_name`, and a `package_maxLevel` of 18:
+
+```
+Imagery/
+Imagery/L0_R0_C0
+Imagery/L0_R0_C0/L5_R20_C22
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2605_C2855_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2605_C2856_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2605_C2857_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2605_C2858_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2605_C2859_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2605_C2860_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2606_C2855_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2606_C2856_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2606_C2857_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2606_C2858_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2606_C2859_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2606_C2860_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2607_C2855_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2607_C2856_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2607_C2857_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2607_C2858_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2607_C2859_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2607_C2860_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2608_C2855_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2608_C2856_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2608_C2857_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2608_C2858_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2608_C2859_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2608_C2860_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2609_C2855_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2609_C2856_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2609_C2857_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2609_C2858_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2609_C2859_L18.gpkg
+Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2609_C2860_L18.gpkg
+Imagery/L0_R0_C0/Imagery_L5_R20_C22_L11.gpkg
+Imagery/Imagery_L0_R0_C0_L4.gpkg
+```
+## Profiling this extension
+
+This extension addresses the use cases of splitting large datasets into multiple geopackages for efficient access using deterministic naming which extend beyond CDB. Some example datasets where this would be convenient:
+
+- OrdnanceSurvey Master Map,
+- OpenStreetMap Planet OSM,
+- ESA sentinel-2
+
+This indexing mehchanisms allow to describe multiple configurations:
+
+- Choosing whether each GeoDataClass is in its own package, or together with data for other GeoDataClasses
+- Choosing whether a particular package is organized by level groups or as a single GeoPackage
+
+This supports the [One Package](https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95365) approach (all of the different datasets in the same GeoPackages, but using tile LOD groupings), or the [everything in a single GeoPackage](https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95367) (no tiles grouping for anything) approach as well.
+
+These options allows to define profiles that can balance the simplicity of working with a single container vs. the impracticality of dealing with huge files, and to adapt this to a particular dataset and usage.
+
+A particular profile could prescribe a particular grouping number for each GeoDataClass to be stored.
+Initial experiments used a grouping of 7 for imagery stored as JPEG and a grouping of 6 for elevation stored as GeoTIFF.
+A grouping of 5 was used when storing all datasets (3D models, vector, elevation, imagery) in the same package.
+Different encoding formats with different compression ratio may work best with different values.
+
+For users at the edge and smaller datasets over a small area, storing everything in a single GeoPackage is most convenient.  This approach could be result from an export from a larger dataset, where only the resolutions and the boundaries of the data needed are stored and delivered to an end user. Users at the edge are such individuals as field operatives using mobile devices with limited battery, memory, storage and processing capabilities as well as Delayed/Disconnected, Intermittently-connected or Limited bandwidth (DDIL) environments.
+
+For Modeling and Simulation uses, as well as data repository cases, the Level grouping functionality can be used, and related data layers can be stored in a single GeoPackage.  This involves storing a region of the world at a set of zoom levels, or levels of detail, within a single GeoPackage, with a specified file and directory naming scheme.  This approach would allow for faster access to data at specified areas and zoom levels.  This approach would also lend itself to concurrent access and editing for data repository maintainers.
