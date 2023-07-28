@@ -1,4 +1,4 @@
-# GeoPackage deterministic hierarchical tiles grouping & indexing extention
+# GeoPackage deterministic hierarchical tiles grouping & indexing extension
 
 ## SQL Create
 
