@@ -108,8 +108,8 @@ The directory organization follows the template:
 where:
 - `{package_name}` refers to the package name as specified in the index,
 - `{parentMinLevel}` refers to the level (tile matrix) of the parent tile that contains all of content within this directory and its sub-directories,
-- `{parentTileRow}` rrefers to the row of the parent tile that contains all of content within this directory and its sub-directories, and
-- `{parentTileCol}` rrefers to the column of the parent tile that contains all of content within this directory and its sub-directories.
+- `{parentTileRow}` refers to the row of the parent tile that contains all of content within this directory and its sub-directories, and
+- `{parentTileCol}` refers to the column of the parent tile that contains all of content within this directory and its sub-directories.
 
 For example, the file **Imagery_L4_R16_C12_L6.gpkg** would exist in the directory named **Imagery\L0_R1_C0\L1_R2_C1**.
 
