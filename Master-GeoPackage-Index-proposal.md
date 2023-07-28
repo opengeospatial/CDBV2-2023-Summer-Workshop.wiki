@@ -4,7 +4,7 @@
 
 [2DTMS Extension](https://gitlab.com/imagemattersllc/ogc-vtp2/-/blob/master/extensions/14-tile-matrix-set.adoc)
 
-## SQL Create
+## SQL Create statement
 
 ```SQL
 CREATE TABLE gpkgext_hierarchical_gpkg_index(
