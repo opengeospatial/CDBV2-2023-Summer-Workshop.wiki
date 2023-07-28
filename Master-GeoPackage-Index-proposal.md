@@ -8,17 +8,22 @@ This extension defines the ability to optionally split data layers stored in Geo
 
 [2DTMS Extension](https://gitlab.com/imagemattersllc/ogc-vtp2/-/blob/master/extensions/14-tile-matrix-set.adoc)
 
-## SQL Create statement
+## SQL Create statements
 
 ```SQL
 CREATE TABLE gpkgext_hierarchical_gpkg_index(
    content_table REFERENCES gpkgext_contents(table_name),
-   package_name TEXT,
-   package_groupLevels INTEGER,
-   package_maxLevel INTEGER,
-   tileMatrixSet INTEGER REFERENCES gpkgext_tile_matrix_set(id),
+   package REFERENCES gpkgext_hierarchical_gpkg_packages(id) NOT NULL,
    geoDataClassURI TEXT,
    layer_maxLevel INTEGER
+)
+
+CREATE TABLE gpkgext_hierarchical_gpkg_packages(
+   id INTEGER PRIMARY KEY,
+   name TEXT UNIQUE,
+   groupingCount INTEGER,
+   maxLevel INTEGER,
+   tileMatrixSet INTEGER REFERENCES gpkgext_tile_matrix_set(id)
 )
 ```
 
@@ -30,19 +35,27 @@ CREATE TABLE gpkgext_hierarchical_gpkg_index(
 
 ## Fields
 
+### `gpkgext_hierarchical_gpkg_index` table
+
 | Name | Description |
 | ---  | ---         |
 | `content_table` | entry in the `gpkgext_contents` table of the data layers of each; The `gpkgext_contents` will exist in the master GeoPackage, but the individual tiles table will be dummy tables with no actual entry if the data is stored externally in the geopackages grouping tiles |
-| `package_name`| name of the package in which this data layer is stored, NULL if things are stored in this master GeoPackage file (only valid is `package_groupLevels` is 0) |
-| `package_groupLevels`| number of levels to group together, starting from `package_maxLevel` down towards 0; 0 means the package is stored in a single GeoPackage file|
-| `package_maxLevel`| maximum level used for building tile pyramids (and thus GeoPackage filenames)|
-| `tileMatrixSet`| The TileMatrixSet entry from [2DTMS GeoPackage extension](https://gitlab.com/imagemattersllc/ogc-vtp2/-/blob/master/extensions/14-tile-matrix-set.adoc). This extension requires the use of a TileMatrixSet using integer tile matrix identifiers, and where each tile is fully contained within the parent (level-1) tile matrix tile, such as a quad-tree, or semi-quad tree as used in the _GNOSIS Global Grid_ and _CDB 1 GlobalGrid_ variable width Tile Matrix Sets. _WorldCRS84Quad_, _WebMercatorQuad_, _WorldMercatorWGS84Quad_, _ISEA9R_, _rHEALPix_ would also all work, but not _GlobalCRS84Scale_ or _GlobalCRS84Pixel_ where children and parent tiles do not align.|
+| `package`| reference to the package entry in the `gpkgext_hierarchical_gpkg_packages` table in which this data layer is stored |
 | `geoDataClassURI`| The [GeoDataClass](https://github.com/opengeospatial/styles-and-symbology/issues/12) identifying the data layer (see table to define below)|
-| `layer_maxLevel`| the maximum level for this data layer; this may be greater than the `package_groupLevels` to allow for insets, in which case the insets will be stored in the package of the most detailed zoom level|
-
-NOTE: We should probably use a constraint that all rows with the same `package_name` share the same `package_groupLevels` and `package_maxLevel`, or introduce a separate `gpkgext_hierarchical_gpkg_packages` table and reference it from a `package` field.
+| `maxLevel`| the maximum level for this data layer; this may be greater than the associated package `maxLevel` to allow for insets, in which case the insets will be stored in the package of the most detailed zoom level|
 
 NOTE: For vector tiles, the content table could contain multiple related data layers which together have a single GeoDataClass and are stored together in MVT or WKBC blobs supporting multiple collections, or it may be individual data layers -- we would need to decide whether CDB Vector GeoDataClasses should be individual and/or multi-layer. When not using tiles, each entry needs its own table, so this would require individual GeoDataClasses per vector layer. Loading multiple vector layers that will be shown together (like OSM data layer) can perform better, so we need to consider this.
+
+### `gpkgext_hierarchical_gpkg_packages` table
+
+| Name | Description |
+| ---  | ---         |
+| `name`| name of the package in which this data layer is stored, `NULL` if things are stored in this master GeoPackage file (only valid if `levelGroupingCount` is also `NULL`) |
+| `levelGroupingCount`| number of levels to group together, starting from `maxLevel` down towards 0; `NULL` means the package is stored in a single GeoPackage file|
+| `maxLevel`| maximum level used for building tile pyramids (and thus GeoPackage filenames)|
+| `tileMatrixSet`| The TileMatrixSet entry from [2DTMS GeoPackage extension](https://gitlab.com/imagemattersllc/ogc-vtp2/-/blob/master/extensions/14-tile-matrix-set.adoc). |
+
+NOTE: This extension requires the use of a TileMatrixSet using integer tile matrix identifiers, and where each tile is fully contained within the parent (level-1) tile matrix tile, such as a quad-tree, or semi-quad tree as used in the _GNOSIS Global Grid_ and _CDB 1 GlobalGrid_ variable width Tile Matrix Sets. _WorldCRS84Quad_, _WebMercatorQuad_, _WorldMercatorWGS84Quad_, _ISEA9R_, _rHEALPix_ would also all work, but not _GlobalCRS84Scale_ or _GlobalCRS84Pixel_ where children and parent tiles do not align.
 
 ## CDB 2.x GeoDataClasses
 
@@ -73,16 +86,29 @@ The _cdb.json_ from previous sprint for the above: https://portal.ogc.org/files/
 
 A new `SanDiego.gpkg` master GeoPackage for those GeoPackages that replaces the above _cdb.json_ should therefore contain a `gpkgext_hierarchical_gpkg_index` table that looks like this:
 
-| content_table               | package_name| package_groupLevels | package_maxLevel | tileMatrixSet | geoDataClassURI   |layer_maxLevel  |
-| ---                         | ---         | ---                 | ---              | ---           | ---               | ---            |
-| tiles_Elevation             | Elevation            | 6                   | 16               | 1 (GGG)       | [ogc-geodataclass:cdb-elevation] | 16 |
-| tiles_Imagery               | Imagery              | 7                   | 18               | 1 (GGG)       | [ogc-geodataclass:cdb-imagery]   | 18 |
-| tiles_ManMade_3DModels      | Buildings            | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-ManMade_3DModels]   | 13 |
-| tiles_ManMade_Instanced3DModels      | CoronadoBridge            | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-ManMade_Instanced3DModels]   | 12 |
-| tiles_Trees_Instanced3DModels      | Trees       | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-Trees_Instanced3DModels]   | 12 |
-| tiles_Airport_Lights      | AirportLights       | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-AirportLights]   | 8 |
-| tiles_RoadNetwork_Lines      | Roads       | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-RoadNetwork_Lines]   | 16|
-| tiles_Hydrography_Polygons      | Hydrography       | 0                   | NULL             | 1 (GGG)       | [ogc-geodataclass:cdb-Hydrography_Polygons]   | 16|
+| content_table                   | package | geoDataClassURI                                  | maxLevel  |
+| ---                             | ---     | ---                                              | ---       |
+| tiles_Elevation                 | 1       | [ogc-geodataclass:cdb-elevation]                 | 16        |
+| tiles_Imagery                   | 2       | [ogc-geodataclass:cdb-imagery]                   | 18        |
+| tiles_ManMade_3DModels          | 3       | [ogc-geodataclass:cdb-ManMade_3DModels]          | 13        |
+| tiles_ManMade_Instanced3DModels | 4       | [ogc-geodataclass:cdb-ManMade_Instanced3DModels] | 12        |
+| tiles_Trees_Instanced3DModels   | 5       | [ogc-geodataclass:cdb-Trees_Instanced3DModels]   | 12        |
+| tiles_Airport_Lights            | 6       | [ogc-geodataclass:cdb-AirportLights]             | 8         |
+| tiles_RoadNetwork_Lines         | 7       | [ogc-geodataclass:cdb-RoadNetwork_Lines]         | 16        |
+| tiles_Hydrography_Polygons      | 8       | [ogc-geodataclass:cdb-Hydrography_Polygons]      | 16        |
+
+and a `gpkgext_hierarchical_gpkg_packages` table that looks like this:
+
+| id  | name           | levelGroupingCount | maxLevel | tileMatrixSet |
+| --- | ---            | ---                | ---      | ---           |
+|   1 | Elevation      | 6                  | 16       | 1 (GGG)       |
+|   2 | Imagery        | 7                  | 18       | 1 (GGG)       |
+|   3 | Buildings      | 0                  | NULL     | 1 (GGG)       |
+|   4 | CoronadoBridge | 0                  | NULL     | 1 (GGG)       |
+|   5 | Trees          | 0                  | NULL     | 1 (GGG)       |
+|   6 | AirportLights  | 0                  | NULL     | 1 (GGG)       |
+|   7 | Roads          | 0                  | NULL     | 1 (GGG)       |
+|   8 | Hydrography    | 0                  | NULL     | 1 (GGG)       |
 
 This should correctly index the data above and the other layers in https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95320 (_SeparateLayers configuration_), following the same [GeoPackage file naming conventions from the CDB X Techsprint](https://github.com/sofwerx/cdb2-eng-report/blob/master/11-tiling-coverages.adoc#proposed-levels-of-detail-grouping) summarized below.
 
@@ -90,28 +116,28 @@ This should correctly index the data above and the other layers in https://porta
 
 The GeoPackage filenames follow the following template based on the package name, the coarsest tile in that package forming the basis of the partial tile pyramid for that GeoPackage, along with the level of the finest level tile that would normally be placed into this GeoPackage (excluding insets):
 
-`{package_name}_L{gpkgMinLevel}_R{gpkgTileRow}_C{gpkgTileCol}_L{gpkgMaxLevel}.gpkg`
+`{packageName}_L{gpkgMinLevel}_R{gpkgTileRow}_C{gpkgTileCol}_L{gpkgMaxLevel}.gpkg`
 
 where:
-- `{package_name}` refers to the package name as specified in the index,
+- `{packageName}` refers to the package name as specified in the `name` field of the `gpkgext_hierarchical_gpkg_packages`,
 - `{gpkgMinLevel}` refers to the lowest level tile included within the grouping inside the GeoPackage,
 - `{gpkgTileRow}` refers to the row of that lowest level tile (based on the TileMatrixSet for that package, for both CDB 1 and GNOSIS Global Grids they are counted from top/North to bottom/South),
 - `{gpkgTileCol}` refers to the column of that lowest level tile (based on the TileMatrixSet for that package, from left/West to right/East), and
-- `{gpkgMaxLevel}` refers to the maximum level tile normally included within the grouping inside this GeoPackage (excluding insets). For the deepest sub-directory, this will be the same value as the `package_maxLevel` specified in the index.
+- `{gpkgMaxLevel}` refers to the maximum level tile normally included within the grouping inside this GeoPackage (excluding insets). For the deepest sub-directory, this will be the same value as the package `maxLevel` specified in the index.
 
 An example based on the GNOSIS Global Grid: **Imagery_L12_R2607_C2858_L18.gpkg**
 
 The directory organization, which limits the number of GeoPackage files and sub-directories that could exist within a single directory based on a particular level grouping count, follows the template:
 
 ```
-{package_name}/
+{packageName}/
    L{parentMinLevel}_R{parentTileRow}_C{parentTileCol}/
       L{parentMinLevel}_R{parentTileRow}_C{parentTileCol}/
          ...
 ```
 
 where:
-- `{package_name}` refers to the package name as specified in the index,
+- `{packageName}` refers to the package name as specified in the `name` field of the `gpkgext_hierarchical_gpkg_packages`,
 - `{parentMinLevel}` refers to the level (tile matrix) of the parent tile that contains all of content within this directory and its sub-directories,
 - `{parentTileRow}` refers to the row of the parent tile that contains all of content within this directory and its sub-directories, and
 - `{parentTileCol}` refers to the column of the parent tile that contains all of content within this directory and its sub-directories.
@@ -120,7 +146,7 @@ For example, based on the GNOSIS Global Grid, the file **Imagery_L12_R2607_C2858
 
 The file and directory naming are simple to compute algorithmically, without having to lookup any index to discover arbitrarily named files.
 
-Full directory listing example, based a _GNOSIS Global Grid_ `tileMatrixSet`, an _Imagery_ `package_name`, and a `package_maxLevel` of 18:
+Full directory listing example, based a _GNOSIS Global Grid_ `tileMatrixSet`, an _Imagery_ package `name`, and a package `maxLevel` of 18:
 
 ```
 Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2605_C2855_L18.gpkg
@@ -170,7 +196,7 @@ In the above example:
 To facilitate extraction from a large global high-resolution dataset and easily merge these extracted sub-datasets as well as the ability to augment these base datasets with additional more detailed insets, without repackaging the entire dataset, the following solutions are proposed:
 
 * The publisher of a large repository of data could define a profile pre-establishing the fixed package name and maximum package level for a specific GeoDataClass.
-* When inset data is added to a dataset, these could go beyond the regular maximum level specified for the package (`package_maxLevel`). As such these inset tiles are always grouped together with the tiles of the regular maximum level.
+* When inset data is added to a dataset, these could go beyond the regular maximum level specified for the package (package `maxLevel`). As such these inset tiles are always grouped together with the tiles of the regular maximum level.
 
 ## Profiling this extension
 
