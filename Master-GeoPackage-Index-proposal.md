@@ -245,4 +245,4 @@ This should correctly index the data following the same [GeoPackage file naming 
 
 [GeoPackage file on the portal](https://data.ogc.org/2020/11/SanDiego.gpkg.7z)
 
-[_cdb.json_ index file on the portal](https://portal.ogc.org/images//fileicons/file.gif)
+[_cdb.json_ index file on the portal](https://portal.ogc.org/files/?artifact_id=95378)
