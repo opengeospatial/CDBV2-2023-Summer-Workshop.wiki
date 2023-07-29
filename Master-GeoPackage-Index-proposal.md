@@ -171,7 +171,7 @@ This indexing mechanism allows to describe multiple configurations:
 - Choosing whether each GeoDataClass is in its own package, or together with data for other GeoDataClasses
 - Choosing whether a particular package is organized by level groups or as a single GeoPackage
 
-These options allows to define profiles that can balance the simplicity of working with a single container vs. the impracticality of dealing with huge files, and to adapt this to a particular dataset and usage, while a client implementing this extension will able to generically support all profiled configurations.
+These options allows to define profiles that can balance the simplicity of working with a single container vs. the impracticality of dealing with huge files, and to adapt this to a particular dataset and usage, while a client implementing this extension will still be able to easily support all profiled configurations in a generic manner.
 
 A particular profile could prescribe a particular grouping number for each GeoDataClass to be stored.
 Initial experiments used a grouping of 7 for imagery stored as JPEG and a grouping of 6 for elevation stored as GeoTIFF.
