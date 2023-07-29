@@ -6,7 +6,7 @@ This extension defines the ability to optionally split data layers stored in Geo
 
 This extension defines tables describing the GeoPackage configuration, allowing to best balance tradeoffs between the number of GeoPackages created and the file and table sizes within each GeoPackage for a particular dataset or use case.
 
-The simplest option is storing everything in a single GeoPackage. Data layers can also be organized into multiple _packages_ stored together, and a tile level grouping count can also be specified so as to limit the size of individual GeoPakcages while balancing the number of files..
+The simplest option is storing everything in a single GeoPackage. Data layers can also be organized into multiple _packages_ stored together. A tile level grouping count can also be specified to split these packages into GeoPackages storing a partial tile pyramids consisting of that many levels sharing a single base tile. This approach allows limit the size of individual GeoPackages while balancing the number of files.
 
 Conforming clients can open the master GeoPackage and access the data regardless of which particular configuration of this extension is used, to suit a variety of datasets and use cases ranging from global high resolution repository spanning petabytes of data to small local extracts for mobile use. Regardless of the configuration option used, a client can easily find a particular data layer, without the need to look up an index for a particular area.
 
