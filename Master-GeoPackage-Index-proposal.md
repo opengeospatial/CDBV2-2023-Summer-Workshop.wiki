@@ -27,7 +27,7 @@ CREATE TABLE gpkgext_hierarchical_gpkg_index(
 CREATE TABLE gpkgext_hierarchical_gpkg_packages(
    id INTEGER PRIMARY KEY,
    name TEXT UNIQUE,
-   groupingCount INTEGER,
+   levelGroupingCount INTEGER,
    maxLevel INTEGER,
    tileMatrixSet INTEGER REFERENCES gpkgext_tile_matrix_set(id)
 )
@@ -224,12 +224,12 @@ and a `gpkgext_hierarchical_gpkg_packages` table that looks like this:
 | --- | ---            | ---                | ---      | ---           |
 |   1 | Elevation      | 6                  | 16       | 1 (GGG)       |
 |   2 | ImageryHigh    | 7                  | 18       | 1 (GGG)       |
-|   3 | Buildings      | 0                  | NULL     | 1 (GGG)       |
-|   4 | CoronadoBridge | 0                  | NULL     | 1 (GGG)       |
-|   5 | Trees          | 0                  | NULL     | 1 (GGG)       |
-|   6 | AirportLights  | 0                  | NULL     | 1 (GGG)       |
-|   7 | Roads          | 0                  | NULL     | 1 (GGG)       |
-|   8 | Hydrography    | 0                  | NULL     | 1 (GGG)       |
+|   3 | Buildings      | NULL               | NULL     | 1 (GGG)       |
+|   4 | CoronadoBridge | NULL               | NULL     | 1 (GGG)       |
+|   5 | Trees          | NULL               | NULL     | 1 (GGG)       |
+|   6 | AirportLights  | NULL               | NULL     | 1 (GGG)       |
+|   7 | Roads          | NULL               | NULL     | 1 (GGG)       |
+|   8 | Hydrography    | NULL               | NULL     | 1 (GGG)       |
 
 This should correctly index the data following the same [GeoPackage file naming conventions from the CDB X Techsprint](https://github.com/sofwerx/cdb2-eng-report/blob/master/11-tiling-coverages.adoc#proposed-levels-of-detail-grouping) summarized above.
 
