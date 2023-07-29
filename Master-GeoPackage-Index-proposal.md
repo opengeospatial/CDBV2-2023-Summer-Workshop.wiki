@@ -243,7 +243,7 @@ This should correctly index the data following the same [GeoPackage file naming 
 
 ### One package grouping all data layers together by 5 tile levels
 
-[7-zip file of directories on the portal](https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95365)
+[7-zip file of directories on the portal](https://data.ogc.org/2020/11/SanDiego.7z)
 
 [7-zip file of directories on the portal (smaller file, only for small spatial subset)](https://portal.ogc.org/files/?artifact_id=95370)
 
