@@ -6,7 +6,7 @@ This extension defines the ability to optionally split data layers stored in Geo
 
 ## Dependencies
 
-[2DTMS Extension](https://gitlab.com/imagemattersllc/ogc-vtp2/-/blob/master/extensions/14-tile-matrix-set.adoc) (when using tile level grouping).
+[2DTMS Extension](https://gitlab.com/imagemattersllc/ogc-vtp2/-/blob/master/extensions/14-tile-matrix-set.adoc)
 
 ## Definitions
 
