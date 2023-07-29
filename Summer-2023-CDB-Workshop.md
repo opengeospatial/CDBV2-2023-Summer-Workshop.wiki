@@ -17,15 +17,16 @@ By **August 31, 2023**: 2+ participating organizations have successful Technolog
 From ISG Year 2 Sprint: https://docs.ogc.org/per/21-058.html#_datasets
 
 ## Reference data
-CDB 2 / GeoPackage Data Store produced from CDB X Tech Sprint:
 
-https://github.com/sofwerx/cdb2-eng-report/blob/master/11-tiling-coverages.adoc#san-diego-cdb-layers-packaged-together
+See [Example datasets and master GeoPackages](https://github.com/opengeospatial/CDBV2-2023-Summer-Workshop/wiki/Master-GeoPackage-Index-proposal#example-datasets-and-master-geopackages)
 
--- mostly following storing approach below, except using Mapbox Vector Tiles instead of WKB Collection; and using JSON metadata for describing tile grouping instead of a "master" GeoPackage.
+It mostly follows the storing approach below, except it currently uses Mapbox Vector Tiles instead of WKB Collection; and using JSON metadata for describing tile grouping instead of a "master" GeoPackage (the section includes the table content showing that those master GeoPackages should contain).
 
-These key questions are not yet ideally addressed:
+We had the following questions that were not yet fully addressed in the CDB X Sprint:
 - Where to store vector attributes when vector tiles for some features are stored in multiple geopackages?
 - In which GeoPackages to store shared textures / models when used in multiple GeoPackages?
+
+The preliminary answer to these questions is that attributes, 3D models, and texture should be stored in all GeoPackages where they are referenced. GeoPackages for lower level groupings should have a generalized version of the data reducing the number of features, using lower resolution textures, and 3D models with lower polygon count, therefore limiting the occurrence and overhead of the same data being duplicated.
 
 ## Storing approach
 - Tiling everything using [GNOSIS Global Grid 2D Tile Matrix Set](https://docs.ogc.org/is/17-083r4/17-083r4.html#toc58) ([GeoPackage 2DTMS Extension](https://gitlab.com/imagemattersllc/ogc-vtp2/-/blob/master/extensions/14-tile-matrix-set.adoc)) -- NOTE: GGG specifies 256x256 tileMatrix Width/Height
