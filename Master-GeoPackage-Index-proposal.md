@@ -178,7 +178,7 @@ For Modeling and Simulation uses, as well as data repository cases, the Level gr
 
 ## CDB 2.x GeoDataClasses
 
-This section will be moved to the _CDB 2 GeoPackage Data Store_ document and should cover all datasets to be inherited from CDB 1.x (https://docs.ogc.org/is/15-113r6/15-113r6.html), and should be registered with the OGC Naming Authority once a GeoDataClass repository is set up.
+This section will be moved to the _CDB 2 GeoPackage Data Store_ document and should cover all datasets to be inherited from CDB 1.x (https://docs.ogc.org/is/15-113r6/15-113r6.html), and should be registered with the OGC Naming Authority once a GeoDataClass register is set up.
 
 NOTE: `[ogc-geodataclass:cdb-elevation]` is a safe-CURIE abbreviation of http://opengis.net/def/geodataclass/OGC/0/cdb-elevation .
 
