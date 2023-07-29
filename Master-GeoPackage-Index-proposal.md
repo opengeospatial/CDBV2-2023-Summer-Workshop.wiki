@@ -77,66 +77,6 @@ NOTE: `[ogc-geodataclass:cdb-elevation]` is a safe-CURIE abbreviation of http://
 
 NOTE: The Corona Bridge was in _ManMade_Instanced3DModels_ in the last version of the San Diego dataset, but should probably go into _ManMade_3DModels_? (there's only one)
 
-## Example Datasets and master GeoPackages
-
-### Separate packages for each data layer
-
-[Data folder on the portal](https://portal.ogc.org/index.php?m=projects&a=view&project_id=466&tab=2&artifact_id=95320)
-
-- [Airport lights](https://portal.ogc.org/files/?artifact_id=95346)
-- [3D Buildings](https://portal.ogc.org/files/?artifact_id=95351)
-- [Coronado Bridge](https://portal.ogc.org/files/?artifact_id=95347)
-- [Elevation](https://portal.ogc.org/files/?artifact_id=95352)
-- [Hydrography](https://portal.ogc.org/files/?artifact_id=95348)
-- [Roads](https://portal.ogc.org/files/?artifact_id=95350)
-- [Trees](https://portal.ogc.org/files/?artifact_id=95349)
-- [High resolution imagery](https://data.ogc.org/2020/11/ImageryHigh.7z)
-- [Medium resolution imagery](https://data.ogc.org/2020/11/ImageryMedium.7z)
-- [Blue Marble imagery](https://data.ogc.org/2020/11/BlueMarble.7z)
-- [_cdb.json_ index](https://portal.ogc.org/files/?artifact_id=95345) (replaced by the following master GeoPackage tables)
-
-A new `SanDiego.gpkg` master GeoPackage for those GeoPackages that replaces the above _cdb.json_ should therefore contain a `gpkgext_hierarchical_gpkg_index` table that looks like this:
-
-| contentTable                    | package | geoDataClassURI                                  | maxLevel  |
-| ---                             | ---     | ---                                              | ---       |
-| tiles_Elevation                 | 1       | [ogc-geodataclass:cdb-elevation]                 | 16        |
-| tiles_ImageryHigh               | 2       | [ogc-geodataclass:cdb-imagery]                   | 18        |
-| tiles_Buildings                 | 3       | [ogc-geodataclass:cdb-ManMade_3DModels]          | 13        |
-| tiles_CoronadoBridge            | 4       | [ogc-geodataclass:cdb-ManMade_Instanced3DModels] | 12        |
-| tiles_Trees                     | 5       | [ogc-geodataclass:cdb-Trees_Instanced3DModels]   | 12        |
-| tiles_AirportLights             | 6       | [ogc-geodataclass:cdb-AirportLights]             | 8         |
-| tiles_Roads                     | 7       | [ogc-geodataclass:cdb-RoadNetwork_Lines]         | 16        |
-| tiles_Hydrography               | 8       | [ogc-geodataclass:cdb-Hydrography_Polygons]      | 16        |
-
-and a `gpkgext_hierarchical_gpkg_packages` table that looks like this:
-
-| id  | name           | levelGroupingCount | maxLevel | tileMatrixSet |
-| --- | ---            | ---                | ---      | ---           |
-|   1 | Elevation      | 6                  | 16       | 1 (GGG)       |
-|   2 | ImageryHigh    | 7                  | 18       | 1 (GGG)       |
-|   3 | Buildings      | 0                  | NULL     | 1 (GGG)       |
-|   4 | CoronadoBridge | 0                  | NULL     | 1 (GGG)       |
-|   5 | Trees          | 0                  | NULL     | 1 (GGG)       |
-|   6 | AirportLights  | 0                  | NULL     | 1 (GGG)       |
-|   7 | Roads          | 0                  | NULL     | 1 (GGG)       |
-|   8 | Hydrography    | 0                  | NULL     | 1 (GGG)       |
-
-This should correctly index the data following the same [GeoPackage file naming conventions from the CDB X Techsprint](https://github.com/sofwerx/cdb2-eng-report/blob/master/11-tiling-coverages.adoc#proposed-levels-of-detail-grouping) summarized below.
-
-### One package grouping all data layers together by 5 tile levels
-
-[7-zip file of directories on the portal](https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95365)
-
-[7-zip file of directories on the portal for a spatial subset of the data](https://portal.ogc.org/files/?artifact_id=95370)
-
-[_cdb.json_ index file on the portal](https://portal.ogc.org/files/?artifact_id=95366)
-
-### Single GeoPackagepackage with everything
-
-[GeoPackage file on the portal](https://data.ogc.org/2020/11/SanDiego.gpkg.7z)
-
-[_cdb.json_ index file on the portal](https://portal.ogc.org/images//fileicons/file.gif)
-
 ## Sub-GeoPackages naming and directory structures
 
 The GeoPackage filenames follow the following template based on the package name, the coarsest tile in that package forming the basis of the partial tile pyramid for that GeoPackage, along with the level of the finest level tile that would normally be placed into this GeoPackage (excluding insets):
@@ -246,3 +186,63 @@ Different encoding formats with different compression ratio may work best with d
 For users at the edge and smaller datasets over a small area, storing everything in a single GeoPackage is most convenient.  This approach could be result from an export from a larger dataset, where only the resolutions and the boundaries of the data needed are stored and delivered to an end user. Users at the edge are such individuals as field operatives using mobile devices with limited battery, memory, storage and processing capabilities as well as Delayed/Disconnected, Intermittently-connected or Limited bandwidth (DDIL) environments.
 
 For Modeling and Simulation uses, as well as data repository cases, the Level grouping functionality can be used, and related data layers can be organized as a single package.  This involves storing a region of the world at a set of zoom levels, or levels of detail, within a single GeoPackage, with a specified file and directory naming scheme.  This approach would allow for faster access to data at specified areas and zoom levels.  This approach would also lend itself to concurrent access and editing for data repository maintainers.
+
+## Example Datasets and master GeoPackages
+
+### Separate packages for each data layer
+
+[Data folder on the portal](https://portal.ogc.org/index.php?m=projects&a=view&project_id=466&tab=2&artifact_id=95320)
+
+- [Airport lights](https://portal.ogc.org/files/?artifact_id=95346)
+- [3D Buildings](https://portal.ogc.org/files/?artifact_id=95351)
+- [Coronado Bridge](https://portal.ogc.org/files/?artifact_id=95347)
+- [Elevation](https://portal.ogc.org/files/?artifact_id=95352)
+- [Hydrography](https://portal.ogc.org/files/?artifact_id=95348)
+- [Roads](https://portal.ogc.org/files/?artifact_id=95350)
+- [Trees](https://portal.ogc.org/files/?artifact_id=95349)
+- [High resolution imagery](https://data.ogc.org/2020/11/ImageryHigh.7z)
+- [Medium resolution imagery](https://data.ogc.org/2020/11/ImageryMedium.7z)
+- [Blue Marble imagery](https://data.ogc.org/2020/11/BlueMarble.7z)
+- [_cdb.json_ index](https://portal.ogc.org/files/?artifact_id=95345) (replaced by the following master GeoPackage tables)
+
+A new `SanDiego.gpkg` master GeoPackage for those GeoPackages that replaces the above _cdb.json_ should therefore contain a `gpkgext_hierarchical_gpkg_index` table that looks like this:
+
+| contentTable                    | package | geoDataClassURI                                  | maxLevel  |
+| ---                             | ---     | ---                                              | ---       |
+| tiles_Elevation                 | 1       | [ogc-geodataclass:cdb-elevation]                 | 16        |
+| tiles_ImageryHigh               | 2       | [ogc-geodataclass:cdb-imagery]                   | 18        |
+| tiles_Buildings                 | 3       | [ogc-geodataclass:cdb-ManMade_3DModels]          | 13        |
+| tiles_CoronadoBridge            | 4       | [ogc-geodataclass:cdb-ManMade_Instanced3DModels] | 12        |
+| tiles_Trees                     | 5       | [ogc-geodataclass:cdb-Trees_Instanced3DModels]   | 12        |
+| tiles_AirportLights             | 6       | [ogc-geodataclass:cdb-AirportLights]             | 8         |
+| tiles_Roads                     | 7       | [ogc-geodataclass:cdb-RoadNetwork_Lines]         | 16        |
+| tiles_Hydrography               | 8       | [ogc-geodataclass:cdb-Hydrography_Polygons]      | 16        |
+
+and a `gpkgext_hierarchical_gpkg_packages` table that looks like this:
+
+| id  | name           | levelGroupingCount | maxLevel | tileMatrixSet |
+| --- | ---            | ---                | ---      | ---           |
+|   1 | Elevation      | 6                  | 16       | 1 (GGG)       |
+|   2 | ImageryHigh    | 7                  | 18       | 1 (GGG)       |
+|   3 | Buildings      | 0                  | NULL     | 1 (GGG)       |
+|   4 | CoronadoBridge | 0                  | NULL     | 1 (GGG)       |
+|   5 | Trees          | 0                  | NULL     | 1 (GGG)       |
+|   6 | AirportLights  | 0                  | NULL     | 1 (GGG)       |
+|   7 | Roads          | 0                  | NULL     | 1 (GGG)       |
+|   8 | Hydrography    | 0                  | NULL     | 1 (GGG)       |
+
+This should correctly index the data following the same [GeoPackage file naming conventions from the CDB X Techsprint](https://github.com/sofwerx/cdb2-eng-report/blob/master/11-tiling-coverages.adoc#proposed-levels-of-detail-grouping) summarized below.
+
+### One package grouping all data layers together by 5 tile levels
+
+[7-zip file of directories on the portal](https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95365)
+
+[7-zip file of directories on the portal for a spatial subset of the data](https://portal.ogc.org/files/?artifact_id=95370)
+
+[_cdb.json_ index file on the portal](https://portal.ogc.org/files/?artifact_id=95366)
+
+### Single GeoPackagepackage with everything
+
+[GeoPackage file on the portal](https://data.ogc.org/2020/11/SanDiego.gpkg.7z)
+
+[_cdb.json_ index file on the portal](https://portal.ogc.org/images//fileicons/file.gif)
