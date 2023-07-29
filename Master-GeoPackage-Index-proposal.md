@@ -60,6 +60,10 @@ NOTE: This extension requires the use of a TileMatrixSet using integer tile matr
 
 ## Sub-GeoPackages naming and directory structures
 
+The file and directory naming are deterministic and simple to compute algorithmically, without having to lookup any index to discover arbitrarily named files.
+
+### File names
+
 The GeoPackage filenames follow the following template based on the package name, the coarsest tile in that package forming the basis of the partial tile pyramid for that GeoPackage, along with the level of the finest level tile that would normally be placed into this GeoPackage (excluding insets):
 
 `{packageName}_L{gpkgMinLevel}_R{gpkgTileRow}_C{gpkgTileCol}_L{gpkgMaxLevel}.gpkg`
@@ -72,6 +76,8 @@ where:
 - `{gpkgMaxLevel}` refers to the maximum level tile normally included within the grouping inside this GeoPackage (excluding insets). For the deepest sub-directory, this will be the same value as the package `maxLevel` specified in the index.
 
 An example based on the GNOSIS Global Grid: **Imagery_L12_R2607_C2858_L18.gpkg**
+
+### Directory structure
 
 The directory organization, which limits the number of GeoPackage files and sub-directories that could exist within a single directory based on a particular level grouping count, follows the template:
 
@@ -90,7 +96,7 @@ where:
 
 For example, based on the GNOSIS Global Grid, the file **Imagery_L12_R2607_C2858_L18.gpkg** would exist in the directory named **Imagery/L0_R0_C0/L5_R20_C22/**.
 
-The file and directory naming are simple to compute algorithmically, without having to lookup any index to discover arbitrarily named files.
+### Example
 
 Full directory listing example, based a _GNOSIS Global Grid_ `tileMatrixSet`, an _Imagery_ package `name`, and a package `maxLevel` of 18:
 
@@ -139,9 +145,11 @@ In the above example:
 - a single GeoPackage (`Imagery_L5_R20_C22_L11.gpkg`, less than 1 mb in this example) containing levels 5-11 is found within the `Imagery/L0_R0_C0/` sub-directory for the area fully contained within the single parent level 4 tile of that GeoPackage above (`Imagery_L0_R0_C0_L4.gpkg`),
 - 30 GeoPackages (each between 86 and 232 mb in this example) containing levels 12-18 are found within the `Imagery/L0_R0_C0/L5_R20_C22/` sub-directory for the area fully contained within the single parent level 11 tile of that GeoPackage above (`Imagery_L5_R20_C22_L11.gpkg`).
 
+### For even more deterministic naming
+
 To facilitate extraction from a large global high-resolution dataset and easily merge these extracted sub-datasets as well as the ability to augment these base datasets with additional more detailed insets, without repackaging the entire dataset, the following solutions are proposed:
 
-* The publisher of a large repository of data could define a profile pre-establishing the fixed package name and maximum package level for a specific GeoDataClass.
+* The publisher of a large repository of data could define a profile pre-establishing the fixed package name, level grouping count and maximum package level for a specific GeoDataClass.
 * When inset data is added to a dataset, these could go beyond the regular maximum level specified for the package (package `maxLevel`). As such these inset tiles are always grouped together with the tiles of the regular maximum level.
 
 ## Profiling this extension
