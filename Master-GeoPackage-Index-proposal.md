@@ -266,7 +266,7 @@ and a `gpkgext_hierarchical_gpkg_packages` table that looks like this:
 
 [_cdb.json_ index file on the portal](https://portal.ogc.org/files/?artifact_id=95378)
 
-A new `SanDiego.gpkg` master GeoPackage for those GeoPackages that replaces the above _cdb.json_ should therefore contain a `gpkgext_hierarchical_gpkg_index` table that looks like this:
+This `SanDiego.gpkg` (which would also act as the master GeoPackage, replacing the above _cdb.json_) would be enhanced with the following `gpkgext_hierarchical_gpkg_index` table that looks like this:
 
 | contentTable                    | package | geoDataClassURI                                  | maxLevel  |
 | ---                             | ---     | ---                                              | ---       |
