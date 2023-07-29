@@ -58,25 +58,6 @@ NOTE: For vector tiles, the content table could contain multiple related data la
 
 NOTE: This extension requires the use of a TileMatrixSet using integer tile matrix identifiers, and where each tile is fully contained within the parent (level-1) tile matrix tile, such as a quad-tree, or semi-quad tree as used in the _GNOSIS Global Grid_ and _CDB 1 GlobalGrid_ variable width Tile Matrix Sets. _WorldCRS84Quad_, _WebMercatorQuad_, _WorldMercatorWGS84Quad_, _ISEA9R_, _rHEALPix_ would also all work, but not _GlobalCRS84Scale_ or _GlobalCRS84Pixel_ where children and parent tiles do not align.
 
-## CDB 2.x GeoDataClasses
-
-This section will be moved to the _CDB 2 GeoPackage Data Store_ document and should cover all datasets to be inherited from CDB 1.x (https://docs.ogc.org/is/15-113r6/15-113r6.html), and should be registed with the OGC Naming Authority once a GeoDataClass repository is set up.
-
-NOTE: `[ogc-geodataclass:cdb-elevation]` is a safe-CURIE abbreviation of http://opengis.net/def/geodataclass/OGC/0/cdb-elevation .
-
-| GeoDataClass (safe CURIE) | CDB 1 Dataset Code | CDB 1 CS1 | CDB 1 CS2  |
-| ---                       | ---                | ---       | ---       |
-| [ogc-geodataclass:cdb-elevation] | 001 | 001 |   |
-| [ogc-geodataclass:cdb-imagery] | 004 |001 | |
-| [ogc-geodataclass:cdb-ManMade_3DModels] | 100 | 001 | |
-| [ogc-geodataclass:cdb-ManMade_Instanced3DModels] | 101 | 001 | |
-| [ogc-geodataclass:cdb-Trees_Instanced3DModels] | 101 |  003 | |
-| [ogc-geodataclass:cdb-Airport_Lights] | 101 | 004 | 001 |
-| [ogc-geodataclass:cdb-RoadNetwork_Lines] | 201| 002| 003 | |
-| [ogc-geodataclass:cdb-Hydrography_Polygons] | 204| 002| 005 |
-
-NOTE: The Corona Bridge was in _ManMade_Instanced3DModels_ in the last version of the San Diego dataset, but should probably go into _ManMade_3DModels_? (there's only one)
-
 ## Sub-GeoPackages naming and directory structures
 
 The GeoPackage filenames follow the following template based on the package name, the coarsest tile in that package forming the basis of the partial tile pyramid for that GeoPackage, along with the level of the finest level tile that would normally be placed into this GeoPackage (excluding insets):
@@ -187,6 +168,25 @@ For users at the edge and smaller datasets over a small area, storing everything
 
 For Modeling and Simulation uses, as well as data repository cases, the Level grouping functionality can be used, and related data layers can be organized as a single package.  This involves storing a region of the world at a set of zoom levels, or levels of detail, within a single GeoPackage, with a specified file and directory naming scheme.  This approach would allow for faster access to data at specified areas and zoom levels.  This approach would also lend itself to concurrent access and editing for data repository maintainers.
 
+## CDB 2.x GeoDataClasses
+
+This section will be moved to the _CDB 2 GeoPackage Data Store_ document and should cover all datasets to be inherited from CDB 1.x (https://docs.ogc.org/is/15-113r6/15-113r6.html), and should be registed with the OGC Naming Authority once a GeoDataClass repository is set up.
+
+NOTE: `[ogc-geodataclass:cdb-elevation]` is a safe-CURIE abbreviation of http://opengis.net/def/geodataclass/OGC/0/cdb-elevation .
+
+| GeoDataClass (safe CURIE) | CDB 1 Dataset Code | CDB 1 CS1 | CDB 1 CS2  |
+| ---                       | ---                | ---       | ---       |
+| [ogc-geodataclass:cdb-elevation] | 001 | 001 |   |
+| [ogc-geodataclass:cdb-imagery] | 004 |001 | |
+| [ogc-geodataclass:cdb-ManMade_3DModels] | 100 | 001 | |
+| [ogc-geodataclass:cdb-ManMade_Instanced3DModels] | 101 | 001 | |
+| [ogc-geodataclass:cdb-Trees_Instanced3DModels] | 101 |  003 | |
+| [ogc-geodataclass:cdb-Airport_Lights] | 101 | 004 | 001 |
+| [ogc-geodataclass:cdb-RoadNetwork_Lines] | 201| 002| 003 | |
+| [ogc-geodataclass:cdb-Hydrography_Polygons] | 204| 002| 005 |
+
+NOTE: The Corona Bridge was in _ManMade_Instanced3DModels_ in the last version of the San Diego dataset, but should probably go into _ManMade_3DModels_? (there's only one)
+
 ## Example Datasets and master GeoPackages
 
 ### Separate packages for each data layer
@@ -231,7 +231,7 @@ and a `gpkgext_hierarchical_gpkg_packages` table that looks like this:
 |   7 | Roads          | 0                  | NULL     | 1 (GGG)       |
 |   8 | Hydrography    | 0                  | NULL     | 1 (GGG)       |
 
-This should correctly index the data following the same [GeoPackage file naming conventions from the CDB X Techsprint](https://github.com/sofwerx/cdb2-eng-report/blob/master/11-tiling-coverages.adoc#proposed-levels-of-detail-grouping) summarized below.
+This should correctly index the data following the same [GeoPackage file naming conventions from the CDB X Techsprint](https://github.com/sofwerx/cdb2-eng-report/blob/master/11-tiling-coverages.adoc#proposed-levels-of-detail-grouping) summarized above.
 
 ### One package grouping all data layers together by 5 tile levels
 
