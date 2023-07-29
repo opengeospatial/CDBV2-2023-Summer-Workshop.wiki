@@ -69,7 +69,7 @@ The GeoPackage filenames follow the following template based on the package name
 `{packageName}_L{gpkgMinLevel}_R{gpkgTileRow}_C{gpkgTileCol}_L{gpkgMaxLevel}.gpkg`
 
 where:
-- `{packageName}` refers to the package name as specified in the `name` field of the `gpkgext_hierarchical_gpkg_packages`,
+- `{packageName}` refers to the package name as specified in the `name` field of the `gpkgext_hierarchical_gpkg_packages` table,
 - `{gpkgMinLevel}` refers to the lowest level tile included within the grouping inside the GeoPackage,
 - `{gpkgTileRow}` refers to the row of that lowest level tile (based on the TileMatrixSet for that package, for both CDB 1 and GNOSIS Global Grids they are counted from top/North to bottom/South),
 - `{gpkgTileCol}` refers to the column of that lowest level tile (based on the TileMatrixSet for that package, from left/West to right/East), and
@@ -89,7 +89,7 @@ The directory organization, which limits the number of GeoPackage files and sub-
 ```
 
 where:
-- `{packageName}` refers to the package name as specified in the `name` field of the `gpkgext_hierarchical_gpkg_packages`,
+- `{packageName}` refers to the package name as specified in the `name` field of the `gpkgext_hierarchical_gpkg_packages` table,
 - `{parentMinLevel}` refers to the level (tile matrix) of the parent tile that contains all of content within this directory and its sub-directories,
 - `{parentTileRow}` refers to the row of the parent tile that contains all of content within this directory and its sub-directories, and
 - `{parentTileCol}` refers to the column of the parent tile that contains all of content within this directory and its sub-directories.
