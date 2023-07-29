@@ -53,7 +53,7 @@ NOTE: For vector tiles, the content table could contain multiple related data la
 | `id` | an integer primary key for this package entry referened by the `gpkgext_hierarchical_gpkg_index` table |
 | `name`| name of the package in which this data layer is stored, `NULL` if things are stored in this master GeoPackage file (only valid if `levelGroupingCount` is also `NULL`) |
 | `levelGroupingCount`| number of levels to group together, starting from `maxLevel` down towards 0; `NULL` means the package is stored in a single GeoPackage file|
-| `maxLevel`| maximum level used for building tile pyramids (and thus GeoPackage filenames)|
+| `maxLevel`| maximum level used for building tile pyramids (and thus GeoPackage file names when `levelGroupingCount` is not `NULL`) |
 | `tileMatrixSet`| The TileMatrixSet entry from [2DTMS GeoPackage extension](https://gitlab.com/imagemattersllc/ogc-vtp2/-/blob/master/extensions/14-tile-matrix-set.adoc). |
 
 NOTE: This extension requires the use of a TileMatrixSet using integer tile matrix identifiers, and where each tile is fully contained within the parent (level-1) tile matrix tile, such as a quad-tree, or semi-quad tree as used in the _GNOSIS Global Grid_ and _CDB 1 GlobalGrid_ variable width Tile Matrix Sets. _WorldCRS84Quad_, _WebMercatorQuad_, _WorldMercatorWGS84Quad_, _ISEA9R_, _rHEALPix_ would also all work, but not _GlobalCRS84Scale_ or _GlobalCRS84Pixel_ where children and parent tiles do not align.
@@ -241,8 +241,46 @@ This should correctly index the data following the same [GeoPackage file naming 
 
 [_cdb.json_ index file on the portal](https://portal.ogc.org/files/?artifact_id=95366)
 
+A new `SanDiego.gpkg` master GeoPackage for those GeoPackages that replaces the above _cdb.json_ should therefore contain a `gpkgext_hierarchical_gpkg_index` table that looks like this:
+
+| contentTable                    | package | geoDataClassURI                                  | maxLevel  |
+| ---                             | ---     | ---                                              | ---       |
+| tiles_Elevation                 | 1       | [ogc-geodataclass:cdb-elevation]                 | 16        |
+| tiles_ImageryHigh               | 1       | [ogc-geodataclass:cdb-imagery]                   | 18        |
+| tiles_Buildings                 | 1       | [ogc-geodataclass:cdb-ManMade_3DModels]          | 13        |
+| tiles_CoronadoBridge            | 1       | [ogc-geodataclass:cdb-ManMade_Instanced3DModels] | 12        |
+| tiles_Trees                     | 1       | [ogc-geodataclass:cdb-Trees_Instanced3DModels]   | 12        |
+| tiles_AirportLights             | 1       | [ogc-geodataclass:cdb-AirportLights]             | 8         |
+| tiles_Roads                     | 1       | [ogc-geodataclass:cdb-RoadNetwork_Lines]         | 16        |
+| tiles_Hydrography               | 1       | [ogc-geodataclass:cdb-Hydrography_Polygons]      | 16        |
+
+and a `gpkgext_hierarchical_gpkg_packages` table that looks like this:
+
+| id  | name           | levelGroupingCount | maxLevel | tileMatrixSet |
+| --- | ---            | ---                | ---      | ---           |
+|   1 | SanDiego       | 5                  | 18       | 1 (GGG)       |
+
 ### Single GeoPackagepackage with everything
 
 [GeoPackage file on the portal](https://data.ogc.org/2020/11/SanDiego.gpkg.7z)
 
 [_cdb.json_ index file on the portal](https://portal.ogc.org/files/?artifact_id=95378)
+
+A new `SanDiego.gpkg` master GeoPackage for those GeoPackages that replaces the above _cdb.json_ should therefore contain a `gpkgext_hierarchical_gpkg_index` table that looks like this:
+
+| contentTable                    | package | geoDataClassURI                                  | maxLevel  |
+| ---                             | ---     | ---                                              | ---       |
+| tiles_Elevation                 | 1       | [ogc-geodataclass:cdb-elevation]                 | 16        |
+| tiles_ImageryHigh               | 1       | [ogc-geodataclass:cdb-imagery]                   | 18        |
+| tiles_Buildings                 | 1       | [ogc-geodataclass:cdb-ManMade_3DModels]          | 13        |
+| tiles_CoronadoBridge            | 1       | [ogc-geodataclass:cdb-ManMade_Instanced3DModels] | 12        |
+| tiles_Trees                     | 1       | [ogc-geodataclass:cdb-Trees_Instanced3DModels]   | 12        |
+| tiles_AirportLights             | 1       | [ogc-geodataclass:cdb-AirportLights]             | 8         |
+| tiles_Roads                     | 1       | [ogc-geodataclass:cdb-RoadNetwork_Lines]         | 16        |
+| tiles_Hydrography               | 1       | [ogc-geodataclass:cdb-Hydrography_Polygons]      | 16        |
+
+and a `gpkgext_hierarchical_gpkg_packages` table that looks like this:
+
+| id  | name           | levelGroupingCount | maxLevel | tileMatrixSet |
+| --- | ---            | ---                | ---      | ---           |
+|   1 | SanDiego       | NULL               | 18       | 1 (GGG)       |
