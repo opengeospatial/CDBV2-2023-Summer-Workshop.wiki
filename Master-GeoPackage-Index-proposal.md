@@ -50,7 +50,7 @@ NOTE: For vector tiles, the content table could contain multiple related data la
 
 | Name | Description |
 | ---  | ---         |
-| `id` | an integer primary key for this package entry referened by the `gpkgext_hierarchical_gpkg_index` table |
+| `id` | an integer primary key for this package entry referenced by the `gpkgext_hierarchical_gpkg_index` table |
 | `name`| name of the package in which this data layer is stored, `NULL` if things are stored in this master GeoPackage file (only valid if `levelGroupingCount` is also `NULL`) |
 | `levelGroupingCount`| number of levels to group together, starting from `maxLevel` down towards 0; `NULL` means the package is stored in a single GeoPackage file|
 | `maxLevel`| maximum level used for building tile pyramids (and thus GeoPackage file names when `levelGroupingCount` is not `NULL`) |
