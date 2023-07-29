@@ -2,7 +2,13 @@
 
 ## Description
 
-This extension defines the ability to optionally split data layers stored in GeoPackages based on organizing data layers into _packages_, and by specifying configurable grouping values described in a master GeoPackage that specifies how many zoom levels should be grouped in single GeoPackage. This extension still allows to store everything in a single GeoPackage by using a NULL package and a NULL level grouping count. This configurability allows to best balance tradeoffs between the number of GeoPackages created and the file and table sizes within each GeoPackage for a particular dataset or use case. Conforming clients can open the master GeoPackage and access the data regardless of which particular configuration of this extension is used, to suit a variety of datasets and use cases ranging from global high resolution repository spanning petabytes of data to small local extracts for mobile use. Regardless of the configuration option used, a client can easily find a particular data layer, without the need to look up an index for a particular area. Furthermore, this extension describes how clients can find a particular class of data in the GeoPackage contents by associating each data layer with a _GeoDataClass_ URI.
+This extension defines the ability to optionally split data layers stored in GeoPackages using a deterministic approach to organize the directory structure and naming individual GeoPackage files. This extension also describes how clients can find a particular class of data in the GeoPackage contents by associating each data layer with a _GeoDataClass_ URI.
+
+This extension defines tables describing the GeoPackage configuration, allowing to best balance tradeoffs between the number of GeoPackages created and the file and table sizes within each GeoPackage for a particular dataset or use case.
+
+The simplest option is storing everything in a single GeoPackage. Data layers can also be organized into multiple _packages_ stored together, and a tile level grouping count can also be specified so as to limit the size of individual GeoPakcages while balancing the number of files..
+
+Conforming clients can open the master GeoPackage and access the data regardless of which particular configuration of this extension is used, to suit a variety of datasets and use cases ranging from global high resolution repository spanning petabytes of data to small local extracts for mobile use. Regardless of the configuration option used, a client can easily find a particular data layer, without the need to look up an index for a particular area.
 
 ## Dependencies
 
