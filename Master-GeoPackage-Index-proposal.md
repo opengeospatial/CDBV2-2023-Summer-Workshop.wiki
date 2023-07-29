@@ -77,13 +77,23 @@ NOTE: `[ogc-geodataclass:cdb-elevation]` is a safe-CURIE abbreviation of http://
 
 NOTE: The Corona Bridge was in _ManMade_Instanced3DModels_ in the last version of the San Diego dataset, but should probably go into _ManMade_3DModels_? (there's only one)
 
-## Data
+## Example Datasets and master GeoPackages
 
-The medium resolution imagery layer from previous sprint CDB export: https://data.ogc.org/2020/11/ImageryMedium.7z
+### Separate packages for each data layer
 
-The _cdb.json_ from previous sprint for the above: https://portal.ogc.org/files/?artifact_id=95345
+[Data folder on the portal](https://portal.ogc.org/index.php?m=projects&a=view&project_id=466&tab=2&artifact_id=95320)
 
-## Master GeoPackage (index)
+- [Airport lights](https://portal.ogc.org/files/?artifact_id=95346)
+- [3D Buildings](https://portal.ogc.org/files/?artifact_id=95351)
+- [Coronado Bridge](https://portal.ogc.org/files/?artifact_id=95347)
+- [Elevation](https://portal.ogc.org/files/?artifact_id=95352)
+- [Hydrography](https://portal.ogc.org/files/?artifact_id=95348)
+- [Roads](https://portal.ogc.org/files/?artifact_id=95350)
+- [Trees](https://portal.ogc.org/files/?artifact_id=95349)
+- [High resolution imagery](https://data.ogc.org/2020/11/ImageryHigh.7z)
+- [Medium resolution imagery](https://data.ogc.org/2020/11/ImageryMedium.7z)
+- [Blue Marble imagery](https://data.ogc.org/2020/11/BlueMarble.7z)
+- [_cdb.json_ index](https://portal.ogc.org/files/?artifact_id=95345) (replaced by the following master GeoPackage tables)
 
 A new `SanDiego.gpkg` master GeoPackage for those GeoPackages that replaces the above _cdb.json_ should therefore contain a `gpkgext_hierarchical_gpkg_index` table that looks like this:
 
@@ -111,7 +121,21 @@ and a `gpkgext_hierarchical_gpkg_packages` table that looks like this:
 |   7 | Roads          | 0                  | NULL     | 1 (GGG)       |
 |   8 | Hydrography    | 0                  | NULL     | 1 (GGG)       |
 
-This should correctly index the data above and the other layers in https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95320 (_SeparateLayers configuration_), following the same [GeoPackage file naming conventions from the CDB X Techsprint](https://github.com/sofwerx/cdb2-eng-report/blob/master/11-tiling-coverages.adoc#proposed-levels-of-detail-grouping) summarized below.
+This should correctly index the data following the same [GeoPackage file naming conventions from the CDB X Techsprint](https://github.com/sofwerx/cdb2-eng-report/blob/master/11-tiling-coverages.adoc#proposed-levels-of-detail-grouping) summarized below.
+
+### One package grouping all data layers together by 5 tile levels
+
+[7-zip file of directories on the portal](https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95365)
+
+[7-zip file of directories on the portal for a spatial subset of the data](https://portal.ogc.org/files/?artifact_id=95370)
+
+[_cdb.json_ index file on the portal](https://portal.ogc.org/files/?artifact_id=95366)
+
+### Single GeoPackagepackage with everything
+
+[GeoPackage file on the portal](https://data.ogc.org/2020/11/SanDiego.gpkg.7z)
+
+[_cdb.json_ index file on the portal](https://portal.ogc.org/images//fileicons/file.gif)
 
 ## Sub-GeoPackages naming and directory structures
 
@@ -211,8 +235,6 @@ This indexing mechanism allows to describe multiple configurations:
 
 - Choosing whether each GeoDataClass is in its own package, or together with data for other GeoDataClasses
 - Choosing whether a particular package is organized by level groups or as a single GeoPackage
-
-This supports the [One Package](https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95365) approach (all of the different datasets in the same GeoPackages, but using tile LOD groupings), or the [everything in a single GeoPackage](https://portal.ogc.org/modules/files/details.php?m=files&artifact_id=95367) approach (no tiles grouping for anything) as well.
 
 These options allows to define profiles that can balance the simplicity of working with a single container vs. the impracticality of dealing with huge files, and to adapt this to a particular dataset and usage, while a client implementing this extension will able to generically support all profiled configurations.
 
