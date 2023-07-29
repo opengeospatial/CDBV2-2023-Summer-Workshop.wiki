@@ -260,7 +260,7 @@ and a `gpkgext_hierarchical_gpkg_packages` table that looks like this:
 | --- | ---            | ---                | ---      | ---           |
 |   1 | SanDiego       | 5                  | 18       | 1 (GGG)       |
 
-### Single GeoPackagepackage with everything
+### Single GeoPackage with everything
 
 [GeoPackage file on the portal](https://data.ogc.org/2020/11/SanDiego.gpkg.7z)
 
