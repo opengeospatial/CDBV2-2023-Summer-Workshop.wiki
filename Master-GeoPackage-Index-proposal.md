@@ -24,7 +24,7 @@ Conforming clients can open the primary GeoPackage and access the data regardles
 
 ```SQL
 CREATE TABLE gpkgext_hierarchical_gpkg_index(
-   contentTable REFERENCES gpkgext_contents(table_name),
+   contentTable REFERENCES gpkgext_contents(table_name) NOT NULL,
    package REFERENCES gpkgext_hierarchical_gpkg_packages(id) NOT NULL,
    geoDataClassURI TEXT,
    maxLevel INTEGER
