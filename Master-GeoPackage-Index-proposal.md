@@ -8,7 +8,7 @@ This extension defines tables describing the GeoPackage configuration, allowing 
 
 The simplest option is storing everything in a single GeoPackage. Data layers can also be organized into multiple _packages_ stored together. A tile level grouping count can also be specified to split these packages into GeoPackages storing a partial tile pyramids consisting of that many levels sharing a single base tile. This approach limits the size of individual GeoPackages while balancing the number of files.
 
-Conforming clients can open the master GeoPackage and access the data regardless of which particular configuration of this extension is used, to suit a variety of datasets and use cases ranging from global high resolution repository spanning petabytes of data to small local extracts for mobile use. Regardless of the configuration option used, a client can easily find a particular data layer, without the need to look up an index for a particular area.
+Conforming clients can open the primary GeoPackage and access the data regardless of which particular configuration of this extension is used, to suit a variety of datasets and use cases ranging from global high resolution repository spanning petabytes of data to small local extracts for mobile use. Regardless of the configuration option used, a client can easily find a particular data layer, without the need to look up an index for a particular area.
 
 ## Dependencies
 
@@ -45,7 +45,8 @@ CREATE TABLE gpkgext_hierarchical_gpkg_packages(
 
 | Name | Description |
 | ---  | ---         |
-| `contentTable` | entry in the `gpkgext_contents` table of the data layers of each; The `gpkgext_contents` will exist in the master GeoPackage, but the individual tiles table will be dummy tables with no actual entry if the data is stored externally in the GeoPackages grouping tiles |
+| `contentTable` | entry in the `gpkgext_contents` table of the data layers of each; The `gpkgext_contents` will exist in the primary 
+GeoPackage, but the individual tiles table will be dummy tables with no actual entry if the data is stored externally in the GeoPackages grouping tiles |
 | `package`| reference to the package entry in the `gpkgext_hierarchical_gpkg_packages` table in which this data layer is stored |
 | `geoDataClassURI`| The [GeoDataClass](https://github.com/opengeospatial/styles-and-symbology/issues/12) identifying the data layer (see table to define below)|
 | `maxLevel`| the maximum level for this data layer across all sub-packages; this may be greater than the associated package `maxLevel` to allow for insets, in which case the insets will be stored in the package of the most detailed zoom level|
@@ -57,7 +58,7 @@ NOTE: For vector tiles, the content table could contain multiple related data la
 | Name | Description |
 | ---  | ---         |
 | `id` | an integer primary key for this package entry referenced by the `gpkgext_hierarchical_gpkg_index` table |
-| `name`| name of the package in which this data layer is stored, `NULL` if things are stored in this master GeoPackage file (only valid if `levelGroupingCount` is also `NULL`) |
+| `name`| name of the package in which this data layer is stored, `NULL` if things are stored in this primary GeoPackage file (only valid if `levelGroupingCount` is also `NULL`) |
 | `levelGroupingCount`| number of levels to group together, starting from `maxLevel` down towards 0; `NULL` means the package is stored in a single GeoPackage file|
 | `maxLevel`| maximum level used for building tile pyramids (and thus GeoPackage file names when `levelGroupingCount` is not `NULL`) |
 | `tileMatrixSet`| The TileMatrixSet entry from [2DTMS GeoPackage extension](https://gitlab.com/imagemattersllc/ogc-vtp2/-/blob/master/extensions/14-tile-matrix-set.adoc). |
@@ -146,7 +147,7 @@ SanDiego.gpkg
 ```
 
 In the above example:
-- the _Imagery_ package is stored within an `Imagery` sub-directory at the same level as the master GeoPackage (`SanDiego.gpkg`),
+- the _Imagery_ package is stored within an `Imagery` sub-directory at the same level as the primary GeoPackage (`SanDiego.gpkg`),
 - a single GeoPackage (`Imagery_L0_R0_C0_L4.gpkg`, less than 1 mb in this example) containing levels 0-4 is found directly within that `Imagery` sub-directory,
 - a single GeoPackage (`Imagery_L5_R20_C22_L11.gpkg`, less than 1 mb in this example) containing levels 5-11 is found within the `Imagery/L0_R0_C0/` sub-directory for the area fully contained within the single parent level 4 tile of that GeoPackage above (`Imagery_L0_R0_C0_L4.gpkg`),
 - 30 GeoPackages (each between 86 and 232 mb in this example) containing levels 12-18 are found within the `Imagery/L0_R0_C0/L5_R20_C22/` sub-directory for the area fully contained within the single parent level 11 tile of that GeoPackage above (`Imagery_L5_R20_C22_L11.gpkg`).
@@ -201,7 +202,7 @@ NOTE: `[ogc-geodataclass:cdb-elevation]` is a safe-CURIE abbreviation of http://
 
 NOTE: The Corona Bridge was in _ManMade_Instanced3DModels_ in the last version of the San Diego dataset, but should probably go into _ManMade_3DModels_? (there's only one)
 
-## Example Datasets and master GeoPackages
+## Example Datasets and primary GeoPackages
 
 ### Separate packages for each data layer
 
@@ -217,9 +218,9 @@ NOTE: The Corona Bridge was in _ManMade_Instanced3DModels_ in the last version o
 - [High resolution imagery](https://data.ogc.org/2020/11/ImageryHigh.7z)
 - [Medium resolution imagery](https://data.ogc.org/2020/11/ImageryMedium.7z)
 - [Blue Marble imagery](https://data.ogc.org/2020/11/BlueMarble.7z)
-- [_cdb.json_ index](https://portal.ogc.org/files/?artifact_id=95345) (replaced by the following master GeoPackage tables)
+- [_cdb.json_ index](https://portal.ogc.org/files/?artifact_id=95345) (replaced by the following primary GeoPackage tables)
 
-A new `SanDiego.gpkg` master GeoPackage for those GeoPackages that replaces the above _cdb.json_ should therefore contain a `gpkgext_hierarchical_gpkg_index` table that looks like this:
+A new `SanDiego.gpkg` primary GeoPackage for those GeoPackages that replaces the above _cdb.json_ should therefore contain a `gpkgext_hierarchical_gpkg_index` table that looks like this:
 
 | contentTable                    | package | geoDataClassURI                                  | maxLevel  |
 | ---                             | ---     | ---                                              | ---       |
@@ -255,7 +256,7 @@ This should correctly index the data following the same [GeoPackage file naming 
 
 [_cdb.json_ index file on the portal](https://portal.ogc.org/files/?artifact_id=95366)
 
-A new `SanDiego.gpkg` master GeoPackage for those GeoPackages that replaces the above _cdb.json_ should therefore contain a `gpkgext_hierarchical_gpkg_index` table that looks like this:
+A new `SanDiego.gpkg` primary GeoPackage for those GeoPackages that replaces the above _cdb.json_ should therefore contain a `gpkgext_hierarchical_gpkg_index` table that looks like this:
 
 | contentTable                    | package | geoDataClassURI                                  | maxLevel  |
 | ---                             | ---     | ---                                              | ---       |
@@ -280,7 +281,7 @@ and a `gpkgext_hierarchical_gpkg_packages` table that looks like this:
 
 [_cdb.json_ index file on the portal](https://portal.ogc.org/files/?artifact_id=95378)
 
-This `SanDiego.gpkg` (which would also act as the master GeoPackage, replacing the above _cdb.json_) would be enhanced with the following `gpkgext_hierarchical_gpkg_index` table that looks like this:
+This `SanDiego.gpkg` (which would also act as the primary GeoPackage, replacing the above _cdb.json_) would be enhanced with the following `gpkgext_hierarchical_gpkg_index` table that looks like this:
 
 | contentTable                    | package | geoDataClassURI                                  | maxLevel  |
 | ---                             | ---     | ---                                              | ---       |
@@ -297,4 +298,4 @@ and a `gpkgext_hierarchical_gpkg_packages` table that looks like this:
 
 | id  | name           | levelGroupingCount | maxLevel | tileMatrixSet |
 | --- | ---            | ---                | ---      | ---           |
-|   1 | SanDiego       | NULL               | 18       | 1 (GGG)       |
+|   1 | NULL           | NULL               | 18       | 1 (GGG)       |
