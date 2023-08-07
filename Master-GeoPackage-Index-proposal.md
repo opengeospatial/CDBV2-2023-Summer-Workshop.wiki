@@ -104,7 +104,7 @@ For example, based on the GNOSIS Global Grid, the file **Imagery_L12_R2607_C2858
 
 ### Example
 
-Full directory listing example, based a _GNOSIS Global Grid_ `tileMatrixSet`, an _Imagery_ package `name`, and a package `maxLevel` of 18:
+Full directory listing example, based a _GNOSIS Global Grid_ `tileMatrixSet`, an _Imagery_ package `name`, and a package `maxGroupingLevel` of 18:
 
 ```
 Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2605_C2855_L18.gpkg
@@ -156,7 +156,7 @@ In the above example:
 To facilitate extraction from a large global high-resolution dataset and easily merge these extracted sub-datasets as well as the ability to augment these base datasets with additional more detailed insets, without repackaging the entire dataset, the following solutions are proposed:
 
 * The publisher of a large repository of data could define a profile pre-establishing the fixed package name, level grouping count and maximum package level for a specific GeoDataClass.
-* When inset data is added to a dataset, these could go beyond the regular maximum level specified for the package (package `maxLevel`). As such these inset tiles are always grouped together with the tiles of the regular maximum level.
+* When inset data is added to a dataset, these could go beyond the regular maximum level specified for the package (package `maxGroupingLevel`). As such these inset tiles are always grouped together with the tiles of the regular maximum level.
 
 ## Profiling this extension
 
@@ -234,8 +234,8 @@ A new `SanDiego.gpkg` primary GeoPackage for those GeoPackages that replaces the
 
 and a `gpkgext_hierarchical_gpkg_packages` table that looks like this:
 
-| id  | name           | levelGroupingCount | maxLevel | tileMatrixSet |
-| --- | ---            | ---                | ---      | ---           |
+| id  | name           | levelGroupingCount | maxGroupingLevel | tileMatrixSet |
+| --- | ---            | ---                | ---              | ---           |
 |   1 | Elevation      | 6                  | 16       | 1 (GGG)       |
 |   2 | ImageryHigh    | 7                  | 18       | 1 (GGG)       |
 |   3 | Buildings      | NULL               | NULL     | 1 (GGG)       |
