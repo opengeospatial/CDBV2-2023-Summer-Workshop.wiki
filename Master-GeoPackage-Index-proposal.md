@@ -45,8 +45,7 @@ CREATE TABLE gpkgext_hierarchical_gpkg_packages(
 
 | Name | Description |
 | ---  | ---         |
-| `contentTable` | entry in the `gpkgext_contents` table of the data layers of each; The `gpkgext_contents` will exist in the primary 
-GeoPackage, but the individual tiles table will be dummy tables with no actual entry if the data is stored externally in the GeoPackages grouping tiles |
+| `contentTable` | entry in the `gpkgext_contents` table of the data layers of each; The `gpkgext_contents` will exist in the primary GeoPackage, but the individual tiles table will be dummy tables with no actual entry if the data is stored externally in the GeoPackages grouping tiles |
 | `package`| reference to the package entry in the `gpkgext_hierarchical_gpkg_packages` table in which this data layer is stored |
 | `geoDataClassURI`| The [GeoDataClass](https://github.com/opengeospatial/styles-and-symbology/issues/12) identifying the data layer (see table to define below)|
 | `maxLevel`| the maximum level for this data layer across all sub-packages; this may be greater than the associated package `maxLevel` to allow for insets, in which case the insets will be stored in the package of the most detailed zoom level|
