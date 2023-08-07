@@ -34,7 +34,7 @@ CREATE TABLE gpkgext_hierarchical_gpkg_packages(
    id INTEGER PRIMARY KEY,
    name TEXT UNIQUE,
    levelGroupingCount INTEGER,
-   maxLevel INTEGER,
+   maxGroupingLevel INTEGER,
    tileMatrixSet INTEGER REFERENCES gpkgext_tile_matrix_set(id)
 )
 ```
@@ -59,7 +59,7 @@ NOTE: For vector tiles, the content table could contain multiple related data la
 | `id` | an integer primary key for this package entry referenced by the `gpkgext_hierarchical_gpkg_index` table |
 | `name`| name of the package in which this data layer is stored, `NULL` if things are stored in this primary GeoPackage file (only valid if `levelGroupingCount` is also `NULL`) |
 | `levelGroupingCount`| number of levels to group together, starting from `maxLevel` down towards 0; `NULL` means the package is stored in a single GeoPackage file|
-| `maxLevel`| maximum level used for building tile pyramids (and thus GeoPackage file names when `levelGroupingCount` is not `NULL`) |
+| `maxGroupingLevel`| maximum level used for building tile pyramids (and thus GeoPackage file names when `levelGroupingCount` is not `NULL`) |
 | `tileMatrixSet`| The TileMatrixSet entry from [2DTMS GeoPackage extension](https://gitlab.com/imagemattersllc/ogc-vtp2/-/blob/master/extensions/14-tile-matrix-set.adoc). |
 
 NOTE: This extension requires the use of a TileMatrixSet using integer tile matrix identifiers, and where each tile is fully contained within the parent (level-1) tile matrix tile, such as a quad-tree, or semi-quad tree as used in the _GNOSIS Global Grid_ and _CDB 1 GlobalGrid_ variable width Tile Matrix Sets. _WorldCRS84Quad_, _WebMercatorQuad_, _WorldMercatorWGS84Quad_, _ISEA9R_, _rHEALPix_ would also all work, but not _GlobalCRS84Scale_ or _GlobalCRS84Pixel_ where children and parent tiles do not align.
