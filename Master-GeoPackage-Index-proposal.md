@@ -46,9 +46,9 @@ CREATE TABLE gpkgext_hierarchical_gpkg_packages(
 | Name | Description |
 | ---  | ---         |
 | `table_name` | entry in the `gpkg_contents` table of the data layers of each; The `gpkgext_contents` will exist in the primary GeoPackage, but the individual tiles table will be dummy tables with no actual entry if the data is stored externally in the GeoPackages grouping tiles |
-| `package`| reference to the package entry in the `gpkgext_hierarchical_gpkg_packages` table in which this data layer is stored |
-| `geoDataClassURI`| The [GeoDataClass](https://github.com/opengeospatial/styles-and-symbology/issues/12) identifying the data layer (see table to define below)|
-| `maxLevel`| the maximum level for this data layer across all sub-packages; this may be greater than the associated package `maxLevel` to allow for insets, in which case the insets will be stored in the package of the most detailed zoom level|
+| `package_id`| reference to the package entry in the `gpkgext_hierarchical_gpkg_packages` table in which this data layer is stored |
+| `geodataclass_uri`| The [GeoDataClass](https://github.com/opengeospatial/styles-and-symbology/issues/12) identifying the data layer (see table to define below)|
+| `max_level`| the maximum level for this data layer across all sub-packages; this may be greater than the associated package `max_level` to allow for insets, in which case the insets will be stored in the package of the most detailed zoom level|
 
 NOTE: For vector tiles, the content table could contain multiple related data layers which together have a single GeoDataClass and are stored together in MVT or [WKBC](https://github.com/opengeospatial/CDBV2-2023-Summer-Workshop/wiki/WKB-Collection) blobs supporting multiple collections, or it may be individual data layers -- we would need to decide whether CDB Vector GeoDataClasses should be individual and/or multi-layer. When not using tiles, each entry needs its own table, so this would require individual GeoDataClasses per vector layer. Loading multiple vector layers that will be shown together (like OSM data layer) can perform better, so we need to consider this.
 
@@ -58,9 +58,9 @@ NOTE: For vector tiles, the content table could contain multiple related data la
 | ---  | ---         |
 | `id` | an integer primary key for this package entry referenced by the `gpkgext_hierarchical_gpkg_index` table |
 | `name`| name of the package in which this data layer is stored, `NULL` if things are stored in this primary GeoPackage file (only valid if `levelGroupingCount` is also `NULL`) |
-| `levelGroupingCount`| number of levels to group together, starting from `maxLevel` down towards 0; `NULL` means the package is stored in a single GeoPackage file|
-| `maxGroupingLevel`| maximum level used for building tile pyramids (and thus GeoPackage file names when `levelGroupingCount` is not `NULL`) |
-| `tileMatrixSet`| The TileMatrixSet entry from [2DTMS GeoPackage extension](https://gitlab.com/imagemattersllc/ogc-vtp2/-/blob/master/extensions/14-tile-matrix-set.adoc). |
+| `level_grouping_count`| number of levels to group together, starting from `max_level` down towards 0; `NULL` means the package is stored in a single GeoPackage file|
+| `max_grouping_level`| maximum level used for building tile pyramids (and thus GeoPackage file names when `levelGroupingCount` is not `NULL`) |
+| `tms_id`| The TileMatrixSet entry from [2DTMS GeoPackage extension](https://gitlab.com/imagemattersllc/ogc-vtp2/-/blob/master/extensions/14-tile-matrix-set.adoc). |
 
 NOTE: This extension requires the use of a TileMatrixSet using integer tile matrix identifiers, and where each tile is fully contained within the parent (level-1) tile matrix tile, such as a quad-tree, or semi-quad tree as used in the _GNOSIS Global Grid_ and _CDB 1 GlobalGrid_ variable width Tile Matrix Sets. _WorldCRS84Quad_, _WebMercatorQuad_, _WorldMercatorWGS84Quad_, _ISEA9R_, _rHEALPix_ would also all work, but not _GlobalCRS84Scale_ or _GlobalCRS84Pixel_ where children and parent tiles do not align.
 
@@ -104,7 +104,7 @@ For example, based on the GNOSIS Global Grid, the file **Imagery_L12_R2607_C2858
 
 ### Example
 
-Full directory listing example, based a _GNOSIS Global Grid_ `tileMatrixSet`, an _Imagery_ package `name`, and a package `maxGroupingLevel` of 18:
+Full directory listing example, based a _GNOSIS Global Grid_ `tms_id`, an _Imagery_ package `name`, and a package `max_grouping_level` of 18:
 
 ```
 Imagery/L0_R0_C0/L5_R20_C22/Imagery_L12_R2605_C2855_L18.gpkg
