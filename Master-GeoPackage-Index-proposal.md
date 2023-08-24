@@ -24,18 +24,18 @@ Conforming clients can open the primary GeoPackage and access the data regardles
 
 ```SQL
 CREATE TABLE gpkgext_hierarchical_gpkg_index(
-   contentTable REFERENCES gpkg_contents(table_name) NOT NULL,
-   package REFERENCES gpkgext_hierarchical_gpkg_packages(id) NOT NULL,
-   geoDataClassURI TEXT,
-   maxLevel INTEGER
+   table_name REFERENCES gpkg_contents(table_name) NOT NULL,
+   package_id REFERENCES gpkgext_hierarchical_gpkg_packages(id) NOT NULL,
+   geodataclass_uri TEXT,
+   max_level INTEGER
 )
 
 CREATE TABLE gpkgext_hierarchical_gpkg_packages(
    id INTEGER PRIMARY KEY,
    name TEXT UNIQUE,
-   levelGroupingCount INTEGER,
-   maxGroupingLevel INTEGER,
-   tileMatrixSet INTEGER REFERENCES gpkgext_tile_matrix_set(id)
+   level_grouping_count INTEGER,
+   max_grouping_level INTEGER,
+   tms_id INTEGER REFERENCES gpkgext_tile_matrix_set(id)
 )
 ```
 
