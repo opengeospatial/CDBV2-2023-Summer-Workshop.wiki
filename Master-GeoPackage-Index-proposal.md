@@ -156,7 +156,7 @@ In the above example:
 To facilitate extraction from a large global high-resolution dataset and easily merge these extracted sub-datasets as well as the ability to augment these base datasets with additional more detailed insets, without repackaging the entire dataset, the following solutions are proposed:
 
 * The publisher of a large repository of data could define a profile pre-establishing the fixed package name, level grouping count and maximum package level for a specific GeoDataClass.
-* When inset data is added to a dataset, these could go beyond the regular maximum level specified for the package (package `maxGroupingLevel`). As such these inset tiles are always grouped together with the tiles of the regular maximum level.
+* When inset data is added to a dataset, these could go beyond the regular maximum level specified for the package (package `max_grouping_level`). As such these inset tiles are always grouped together with the tiles of the regular maximum level.
 
 ## Profiling this extension
 
