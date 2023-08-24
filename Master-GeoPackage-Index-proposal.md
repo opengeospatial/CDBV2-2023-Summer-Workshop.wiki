@@ -45,7 +45,7 @@ CREATE TABLE gpkgext_hierarchical_gpkg_packages(
 
 | Name | Description |
 | ---  | ---         |
-| `contentTable` | entry in the `gpkg_contents` table of the data layers of each; The `gpkgext_contents` will exist in the primary GeoPackage, but the individual tiles table will be dummy tables with no actual entry if the data is stored externally in the GeoPackages grouping tiles |
+| `table_name` | entry in the `gpkg_contents` table of the data layers of each; The `gpkgext_contents` will exist in the primary GeoPackage, but the individual tiles table will be dummy tables with no actual entry if the data is stored externally in the GeoPackages grouping tiles |
 | `package`| reference to the package entry in the `gpkgext_hierarchical_gpkg_packages` table in which this data layer is stored |
 | `geoDataClassURI`| The [GeoDataClass](https://github.com/opengeospatial/styles-and-symbology/issues/12) identifying the data layer (see table to define below)|
 | `maxLevel`| the maximum level for this data layer across all sub-packages; this may be greater than the associated package `maxLevel` to allow for insets, in which case the insets will be stored in the package of the most detailed zoom level|
@@ -221,29 +221,29 @@ NOTE: The Corona Bridge was in _ManMade_Instanced3DModels_ in the last version o
 
 A new `SanDiego.gpkg` primary GeoPackage for those GeoPackages that replaces the above _cdb.json_ should therefore contain a `gpkgext_hierarchical_gpkg_index` table that looks like this:
 
-| contentTable                    | package | geoDataClassURI                                  | maxLevel  |
-| ---                             | ---     | ---                                              | ---       |
-| tiles_Elevation                 | 1       | [ogc-geodataclass:cdb-elevation]                 | 16        |
-| tiles_ImageryHigh               | 2       | [ogc-geodataclass:cdb-imagery]                   | 18        |
-| tiles_Buildings                 | 3       | [ogc-geodataclass:cdb-ManMade_3DModels]          | 13        |
-| tiles_CoronadoBridge            | 4       | [ogc-geodataclass:cdb-ManMade_Instanced3DModels] | 12        |
-| tiles_Trees                     | 5       | [ogc-geodataclass:cdb-Trees_Instanced3DModels]   | 12        |
-| tiles_AirportLights             | 6       | [ogc-geodataclass:cdb-AirportLights]             | 8         |
-| tiles_Roads                     | 7       | [ogc-geodataclass:cdb-RoadNetwork_Lines]         | 16        |
-| tiles_Hydrography               | 8       | [ogc-geodataclass:cdb-Hydrography_Polygons]      | 16        |
+| table_name                      | package_id | geodataclass_uri                                 | max_level  |
+| ---                             | ---        | ---                                              | ---        |
+| tiles_Elevation                 | 1          | [ogc-geodataclass:cdb-elevation]                 | 16         |
+| tiles_ImageryHigh               | 2          | [ogc-geodataclass:cdb-imagery]                   | 18         |
+| tiles_Buildings                 | 3          | [ogc-geodataclass:cdb-ManMade_3DModels]          | 13         |
+| tiles_CoronadoBridge            | 4          | [ogc-geodataclass:cdb-ManMade_Instanced3DModels] | 12         |
+| tiles_Trees                     | 5          | [ogc-geodataclass:cdb-Trees_Instanced3DModels]   | 12         |
+| tiles_AirportLights             | 6          | [ogc-geodataclass:cdb-AirportLights]             | 8          |
+| tiles_Roads                     | 7          | [ogc-geodataclass:cdb-RoadNetwork_Lines]         | 16         |
+| tiles_Hydrography               | 8          | [ogc-geodataclass:cdb-Hydrography_Polygons]      | 16         |
 
 and a `gpkgext_hierarchical_gpkg_packages` table that looks like this:
 
-| id  | name           | levelGroupingCount | maxGroupingLevel | tileMatrixSet |
-| --- | ---            | ---                | ---              | ---           |
-|   1 | Elevation      | 6                  | 16       | 1 (GGG)       |
-|   2 | ImageryHigh    | 7                  | 18       | 1 (GGG)       |
-|   3 | Buildings      | NULL               | NULL     | 1 (GGG)       |
-|   4 | CoronadoBridge | NULL               | NULL     | 1 (GGG)       |
-|   5 | Trees          | NULL               | NULL     | 1 (GGG)       |
-|   6 | AirportLights  | NULL               | NULL     | 1 (GGG)       |
-|   7 | Roads          | NULL               | NULL     | 1 (GGG)       |
-|   8 | Hydrography    | NULL               | NULL     | 1 (GGG)       |
+| id  | name           | level_grouping_count | max_grouping_level | tms_id        |
+| --- | ---            | ---                  | ---                | ---           |
+|   1 | Elevation      | 6                    | 16                 | 1 (GGG)       |
+|   2 | ImageryHigh    | 7                    | 18                 | 1 (GGG)       |
+|   3 | Buildings      | NULL                 | NULL               | 1 (GGG)       |
+|   4 | CoronadoBridge | NULL                 | NULL               | 1 (GGG)       |
+|   5 | Trees          | NULL                 | NULL               | 1 (GGG)       |
+|   6 | AirportLights  | NULL                 | NULL               | 1 (GGG)       |
+|   7 | Roads          | NULL                 | NULL               | 1 (GGG)       |
+|   8 | Hydrography    | NULL                 | NULL               | 1 (GGG)       |
 
 This should correctly index the data following the same [GeoPackage file naming conventions from the CDB X Techsprint](https://github.com/sofwerx/cdb2-eng-report/blob/master/11-tiling-coverages.adoc#proposed-levels-of-detail-grouping) summarized above.
 
@@ -257,22 +257,22 @@ This should correctly index the data following the same [GeoPackage file naming 
 
 A new `SanDiego.gpkg` primary GeoPackage for those GeoPackages that replaces the above _cdb.json_ should therefore contain a `gpkgext_hierarchical_gpkg_index` table that looks like this:
 
-| contentTable                    | package | geoDataClassURI                                  | maxLevel  |
-| ---                             | ---     | ---                                              | ---       |
-| tiles_Elevation                 | 1       | [ogc-geodataclass:cdb-elevation]                 | 16        |
-| tiles_ImageryHigh               | 1       | [ogc-geodataclass:cdb-imagery]                   | 18        |
-| tiles_Buildings                 | 1       | [ogc-geodataclass:cdb-ManMade_3DModels]          | 13        |
-| tiles_CoronadoBridge            | 1       | [ogc-geodataclass:cdb-ManMade_Instanced3DModels] | 12        |
-| tiles_Trees                     | 1       | [ogc-geodataclass:cdb-Trees_Instanced3DModels]   | 12        |
-| tiles_AirportLights             | 1       | [ogc-geodataclass:cdb-AirportLights]             | 8         |
-| tiles_Roads                     | 1       | [ogc-geodataclass:cdb-RoadNetwork_Lines]         | 16        |
-| tiles_Hydrography               | 1       | [ogc-geodataclass:cdb-Hydrography_Polygons]      | 16        |
+| table_name                      | package_id | geodataclass_uri                                 | max_level |
+| ---                             | ---        | ---                                              | ---       |
+| tiles_Elevation                 | 1          | [ogc-geodataclass:cdb-elevation]                 | 16        |
+| tiles_ImageryHigh               | 1          | [ogc-geodataclass:cdb-imagery]                   | 18        |
+| tiles_Buildings                 | 1          | [ogc-geodataclass:cdb-ManMade_3DModels]          | 13        |
+| tiles_CoronadoBridge            | 1          | [ogc-geodataclass:cdb-ManMade_Instanced3DModels] | 12        |
+| tiles_Trees                     | 1          | [ogc-geodataclass:cdb-Trees_Instanced3DModels]   | 12        |
+| tiles_AirportLights             | 1          | [ogc-geodataclass:cdb-AirportLights]             | 8         |
+| tiles_Roads                     | 1          | [ogc-geodataclass:cdb-RoadNetwork_Lines]         | 16        |
+| tiles_Hydrography               | 1          | [ogc-geodataclass:cdb-Hydrography_Polygons]      | 16        |
 
 and a `gpkgext_hierarchical_gpkg_packages` table that looks like this:
 
-| id  | name           | levelGroupingCount | maxLevel | tileMatrixSet |
-| --- | ---            | ---                | ---      | ---           |
-|   1 | SanDiego       | 5                  | 18       | 1 (GGG)       |
+| id  | name           | level_grouping_count | max_level | tms_id        |
+| --- | ---            | ---                  | ---       | ---           |
+|   1 | SanDiego       | 5                    | 18        | 1 (GGG)       |
 
 ### Single GeoPackage with everything
 
@@ -282,19 +282,19 @@ and a `gpkgext_hierarchical_gpkg_packages` table that looks like this:
 
 This `SanDiego.gpkg` (which would also act as the primary GeoPackage, replacing the above _cdb.json_) would be enhanced with the following `gpkgext_hierarchical_gpkg_index` table that looks like this:
 
-| contentTable                    | package | geoDataClassURI                                  | maxLevel  |
-| ---                             | ---     | ---                                              | ---       |
-| tiles_Elevation                 | 1       | [ogc-geodataclass:cdb-elevation]                 | 16        |
-| tiles_ImageryHigh               | 1       | [ogc-geodataclass:cdb-imagery]                   | 18        |
-| tiles_Buildings                 | 1       | [ogc-geodataclass:cdb-ManMade_3DModels]          | 13        |
-| tiles_CoronadoBridge            | 1       | [ogc-geodataclass:cdb-ManMade_Instanced3DModels] | 12        |
-| tiles_Trees                     | 1       | [ogc-geodataclass:cdb-Trees_Instanced3DModels]   | 12        |
-| tiles_AirportLights             | 1       | [ogc-geodataclass:cdb-AirportLights]             | 8         |
-| tiles_Roads                     | 1       | [ogc-geodataclass:cdb-RoadNetwork_Lines]         | 16        |
-| tiles_Hydrography               | 1       | [ogc-geodataclass:cdb-Hydrography_Polygons]      | 16        |
+| table_name                      | package_id | geodataclass_uri                                 | max_level |
+| ---                             | ---        | ---                                              | ---       |
+| tiles_Elevation                 | 1          | [ogc-geodataclass:cdb-elevation]                 | 16        |
+| tiles_ImageryHigh               | 1          | [ogc-geodataclass:cdb-imagery]                   | 18        |
+| tiles_Buildings                 | 1          | [ogc-geodataclass:cdb-ManMade_3DModels]          | 13        |
+| tiles_CoronadoBridge            | 1          | [ogc-geodataclass:cdb-ManMade_Instanced3DModels] | 12        |
+| tiles_Trees                     | 1          | [ogc-geodataclass:cdb-Trees_Instanced3DModels]   | 12        |
+| tiles_AirportLights             | 1          | [ogc-geodataclass:cdb-AirportLights]             | 8         |
+| tiles_Roads                     | 1          | [ogc-geodataclass:cdb-RoadNetwork_Lines]         | 16        |
+| tiles_Hydrography               | 1          | [ogc-geodataclass:cdb-Hydrography_Polygons]      | 16        |
 
 and a `gpkgext_hierarchical_gpkg_packages` table that looks like this:
 
-| id  | name           | levelGroupingCount | maxLevel | tileMatrixSet |
-| --- | ---            | ---                | ---      | ---           |
-|   1 | NULL           | NULL               | 18       | 1 (GGG)       |
+| id  | name           | level_grouping_count | max_level | tms_Id  |
+| --- | ---            | ---                  | ---       | ---     |
+|   1 | NULL           | NULL                 | 18        | 1 (GGG) |
