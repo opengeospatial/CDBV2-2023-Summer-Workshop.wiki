@@ -2,7 +2,7 @@
 
 ## Description
 
-This extension defines the ability to optionally split data layers stored in GeoPackages using a deterministic approach to organize the directory structure and naming individual GeoPackage files. This extension also describes how to asspcoate each data layer with a _GeoDataClass_ URI so that clients can easily find a particular class of data in the indexed GeoPackages.
+This extension defines the ability to optionally split data layers stored in GeoPackages using a deterministic approach to organize the directory structure and naming individual GeoPackage files. This extension also describes how to associate each data layer with a _GeoDataClass_ URI so that clients can easily find a particular class of data in the indexed GeoPackages.
 
 This extension defines tables describing the GeoPackage configuration, allowing to best balance tradeoffs between the number of GeoPackages created and the file and table sizes within each GeoPackage for a particular dataset or use case.
 
